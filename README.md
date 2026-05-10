@@ -70,6 +70,29 @@ node scripts/validate-data.mjs
 
 The validator checks duplicate IDs, missing node references, missing paper references, source-linked nodes, track route nodes, orphan nodes, and missing edge explanations.
 
+## Import candidate notes
+
+Clean public candidates can be staged outside this repo in:
+
+```text
+/Users/dreamian2/Documents/llm-wiki-work/70-atlas-candidates
+```
+
+Preview an import without writing:
+
+```bash
+node scripts/import-candidates.mjs
+```
+
+Write public candidates into `data/*.json`, then validate:
+
+```bash
+node scripts/import-candidates.mjs --write
+node scripts/validate-data.mjs
+```
+
+See [docs/IMPORT_CANDIDATES.md](docs/IMPORT_CANDIDATES.md) for the safety boundary and field mapping.
+
 ## Design rule
 
 Every link must represent a typed relationship between stable node IDs. Do not accumulate random hyperlinks.
