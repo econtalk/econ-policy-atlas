@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources - economic policy autodidact</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.SITE_BASE = '../';</script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="../">economic policy autodidact</a>
+      <nav class="nav">
+        <a href="../atlas/">Atlas</a>
+        <a href="../track/?id=economic-general">Economics</a>
+        <a href="../track/?id=economic-policy">Policy</a>
+        <a href="../track/?id=development-finance">Development finance</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">source atlas</div>
+        <h1>Data and evidence sources.</h1>
+        <p class="lede">공식 데이터, 프로젝트 포털, 평가 레포지토리, 결과관리 시스템을 별도 레이어로 관리한다. 소스는 링크가 아니라 해석 규칙이다.</p>
+      </div>
+      <aside class="meta-panel" data-source-detail></aside>
+    </section>
+
+    <section class="section grid side">
+      <main>
+        <div class="card">
+          <h2>Find sources</h2>
+          <div class="search-row">
+            <input data-source-search placeholder="search: WDI, Projects, IMF, OECD, IEG...">
+            <select data-source-track></select>
+            <select data-source-type></select>
+          </div>
+        </div>
+        <div class="section" data-source-list></div>
+      </main>
+      <aside class="sidebar">
+        <section class="card">
+          <h3>Source discipline</h3>
+          <p class="small muted">모든 소스 카드에는 coverage, use, caution이 있어야 한다. 이것이 없으면 단순 북마크다.</p>
+          <div class="map-lanes">
+            <div class="lane"><div class="lane-title">read order</div><div class="lane-items"><a href="../node/?id=economic-data-sources">data source map</a><a href="../node/?id=development-finance-data-stack">development finance stack</a><a href="../node/?id=unit-confusion">unit confusion</a></div></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+    <footer class="footer">Source cards are rendered from data/sources.json.</footer>
+  </div>
+  <script src="../assets/knowledge.js"></script>
+  <script src="../assets/sources.js"></script>
+</body>
+</html>

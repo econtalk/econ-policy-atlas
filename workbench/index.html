@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench - development finance</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.SITE_BASE = '../';</script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="../">economic policy autodidact</a>
+      <nav class="nav">
+        <a href="../atlas/">Atlas</a>
+        <a href="../node/?id=development-finance-instrument-choice">Workbench node</a>
+        <a href="../track/?id=development-finance">Development finance</a>
+        <a href="../sources/">Sources</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">interactive workbench</div>
+        <h1>Development finance instrument choice.</h1>
+        <p class="lede">원본 사이트의 slider console 패턴을 개발금융으로 바꾼 장치다. 숫자는 toy model이다. 목적은 정답 산출이 아니라 위험·재원·성과 논리를 분리하는 것이다.</p>
+      </div>
+      <aside class="meta-panel">
+        <h3>Rule</h3>
+        <p class="muted">Cheap money is not a strategy. Instrument choice must pass debt, additionality, implementation, and measurement checks.</p>
+        <div class="link-cloud"><a class="button primary" href="../node/?id=mdb-financing-instruments">instrument node</a><a class="button ghost" href="../node/?id=sovereign-debt-sustainability">debt node</a></div>
+      </aside>
+    </section>
+
+    <section class="section grid side">
+      <main class="card">
+        <h2>Scenario controls</h2>
+        <div class="controls" data-controls></div>
+      </main>
+      <aside class="sidebar">
+        <section class="card" data-output></section>
+      </aside>
+    </section>
+
+    <section class="section card">
+      <h2>Interpretation matrix</h2>
+      <div class="matrix" data-matrix></div>
+    </section>
+
+    <section class="section card">
+      <h2>Sources to inspect</h2>
+      <div data-sources></div>
+    </section>
+
+    <footer class="footer">Toy model only. Use it to structure judgment, not to automate policy advice.</footer>
+  </div>
+  <script src="../assets/knowledge.js"></script>
+  <script src="../assets/workbench.js"></script>
+</body>
+</html>

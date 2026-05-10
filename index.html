@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>economic policy autodidact atlas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>window.SITE_BASE = './';</script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./">economic policy autodidact</a>
+      <nav class="nav">
+        <a href="atlas/">Atlas</a>
+        <a href="sources/">Sources</a>
+        <a href="workbench/">Workbench</a>
+        <a href="track/?id=development-finance">Development finance</a>
+        <a href="docs/ARCHITECTURE.md">Architecture</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">knowledge graph first / economics · policy · development finance</div>
+        <h1>경제·정책·개발금융 지식 아틀라스.</h1>
+        <p class="lede">블로그가 아니다. 방법론, 정책수단, 데이터 소스, 개발금융 기관, 평가 논리, 실패모드를 안정적인 노드와 typed edge로 축적하는 정적 사이트다.</p>
+      </div>
+      <aside class="meta-panel">
+        <h3>Architecture rule</h3>
+        <p class="muted">페이지는 노드 뷰다. 링크는 장식이 아니라 관계다. 데이터 소스는 참고목록이 아니라 해석 단위다.</p>
+        <div class="stats" data-stats></div>
+        <div class="link-cloud">
+          <a class="button primary" href="atlas/">Open atlas</a>
+          <a class="button ghost" href="node/?id=policy-problem-framing">Start node</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Five tracks</h2>
+          <p class="muted">경제일반, 경제정책, 개발금융을 중심축으로 두고 causal inference와 ML economics를 평가·분석 엔진으로 붙인다.</p>
+        </div>
+      </div>
+      <div class="grid tracks" data-tracks></div>
+    </section>
+
+    <section class="section grid side">
+      <div class="card">
+        <h2>Study lanes</h2>
+        <p class="muted">원본 사이트의 cohort × evidence matrix, timeline, paper atlas 패턴을 경제정책용으로 바꾼 구조다. 질문에서 시작해서 데이터, 수단, 평가, 리스크로 내려간다.</p>
+        <div class="map-lanes" data-map-lanes></div>
+      </div>
+      <aside class="card sidebar">
+        <h3>Knowledge stack</h3>
+        <p class="small muted">노드 페이지를 열면 여기에 쌓인다. 정적 사이트지만 localStorage로 개인 학습 경로를 유지한다.</p>
+        <div data-trail></div>
+      </aside>
+    </section>
+
+    <section class="section card">
+      <div class="section-header">
+        <div>
+          <h2>Primary source layer</h2>
+          <p class="muted">경제정책 사이트는 데이터 출처를 따로 관리하지 않으면 곧 링크 모음으로 썩는다. 공식 소스를 별도 레이어로 고정한다.</p>
+        </div>
+        <a class="button ghost" href="sources/">open source atlas</a>
+      </div>
+      <div class="source-strip" data-source-strip></div>
+    </section>
+
+    <footer class="footer">Static-first. Data-driven. GitHub Pages ready. No orphan links.</footer>
+  </div>
+  <script src="assets/knowledge.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

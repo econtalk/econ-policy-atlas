@@ -1,0 +1,359 @@
+[
+  {
+    "id": "economic-general",
+    "title": "경제일반",
+    "subtitle": "경제 현상을 읽는 기본 언어",
+    "description": "국민계정, 물가·노동·성장, 시장구조, 공공재정, 분배, 금융시스템, 국제경제 데이터를 한 지도로 묶는다.",
+    "colorToken": "track-c",
+    "entryNodes": [
+      "national-accounts",
+      "inflation-labor-growth",
+      "open-economy-macro",
+      "market-structure",
+      "public-finance",
+      "distributional-economics"
+    ],
+    "route": [
+      {
+        "label": "measure",
+        "ids": [
+          "national-accounts",
+          "inflation-labor-growth",
+          "economic-data-sources"
+        ]
+      },
+      {
+        "label": "mechanism",
+        "ids": [
+          "market-structure",
+          "open-economy-macro",
+          "financial-system"
+        ]
+      },
+      {
+        "label": "constraint",
+        "ids": [
+          "public-finance",
+          "distributional-economics",
+          "sovereign-debt-sustainability"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": "core",
+        "label": "GDP / prices / labor",
+        "note": "측정 단위를 먼저 고정한다."
+      },
+      {
+        "year": "diagnosis",
+        "label": "market / macro / distribution",
+        "note": "문제의 기전과 제약을 분리한다."
+      },
+      {
+        "year": "policy",
+        "label": "instrument choice",
+        "note": "정책수단은 진단 뒤에 온다."
+      }
+    ]
+  },
+  {
+    "id": "economic-policy",
+    "title": "경제정책",
+    "subtitle": "정책문제, 수단, 평가, 집행을 연결",
+    "description": "정책문제 정의부터 정책수단, 재정·규제·산업·노동·복지·기후정책, 비용편익, 영향평가, 정책메모까지 묶는다.",
+    "colorToken": "track-d",
+    "entryNodes": [
+      "policy-problem-framing",
+      "policy-instrument-taxonomy",
+      "fiscal-policy",
+      "industrial-policy",
+      "regulatory-impact-analysis",
+      "program-evaluation"
+    ],
+    "route": [
+      {
+        "label": "frame",
+        "ids": [
+          "policy-problem-framing",
+          "market-failure-diagnosis",
+          "government-failure"
+        ]
+      },
+      {
+        "label": "choose",
+        "ids": [
+          "policy-instrument-taxonomy",
+          "fiscal-policy",
+          "industrial-policy",
+          "social-protection"
+        ]
+      },
+      {
+        "label": "evaluate",
+        "ids": [
+          "cost-benefit-analysis",
+          "regulatory-impact-analysis",
+          "program-evaluation"
+        ]
+      },
+      {
+        "label": "write",
+        "ids": [
+          "policy-memo-anatomy",
+          "logic-model",
+          "result-indicators"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": "0",
+        "label": "problem framing",
+        "note": "문제, 대상, 제약을 먼저 적는다."
+      },
+      {
+        "year": "1",
+        "label": "instrument design",
+        "note": "세금·보조금·규제·정보·공급 중 하나를 고른다."
+      },
+      {
+        "year": "2",
+        "label": "evaluation design",
+        "note": "성과지표와 counterfactual을 동시에 설계한다."
+      },
+      {
+        "year": "3",
+        "label": "implementation",
+        "note": "행정역량, 정치경제, 재정 지속가능성을 점검한다."
+      }
+    ]
+  },
+  {
+    "id": "development-finance",
+    "title": "개발금융 · MDB",
+    "subtitle": "World Bank식 프로젝트·재원·성과 구조",
+    "description": "WBG, IBRD/IDA, IFC, MIGA, 프로젝트 사이클, 결과프레임워크, ODA/IATI, 보증, 민간자본 동원, 부채 지속가능성, 기후금융을 다룬다.",
+    "colorToken": "track-e",
+    "entryNodes": [
+      "world-bank-group",
+      "project-cycle",
+      "mdb-financing-instruments",
+      "results-framework",
+      "development-finance-data-stack",
+      "ieg-evaluation"
+    ],
+    "route": [
+      {
+        "label": "institution",
+        "ids": [
+          "world-bank-group",
+          "ibrd-ida",
+          "ifc-private-sector",
+          "miga-guarantees"
+        ]
+      },
+      {
+        "label": "instrument",
+        "ids": [
+          "mdb-financing-instruments",
+          "ida-grants-credits",
+          "policy-based-financing",
+          "private-capital-mobilization"
+        ]
+      },
+      {
+        "label": "cycle",
+        "ids": [
+          "country-partnership-framework",
+          "project-cycle",
+          "procurement-fiduciary"
+        ]
+      },
+      {
+        "label": "results",
+        "ids": [
+          "results-framework",
+          "wbg-scorecard",
+          "ieg-evaluation"
+        ]
+      },
+      {
+        "label": "data",
+        "ids": [
+          "wdi-databank",
+          "world-bank-projects-operations",
+          "wbg-finances-one",
+          "oda-iati"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": "CPF",
+        "label": "country strategy",
+        "note": "국가 진단과 파트너십 프레임워크가 프로젝트 파이프라인을 제한한다."
+      },
+      {
+        "year": "PID",
+        "label": "concept / preparation",
+        "note": "문제, 수단, 재원, safeguard를 설계한다."
+      },
+      {
+        "year": "Board",
+        "label": "approval",
+        "note": "commitment가 생기지만 outcome은 아직 아니다."
+      },
+      {
+        "year": "ISR",
+        "label": "implementation",
+        "note": "disbursement, procurement, risk, restructuring을 추적한다."
+      },
+      {
+        "year": "ICR/IEG",
+        "label": "completion / validation",
+        "note": "성과와 attribution 한계를 분리한다."
+      }
+    ]
+  },
+  {
+    "id": "causal-inference",
+    "title": "Causal Inference",
+    "subtitle": "Identification-first empirical design",
+    "description": "Estimands, assumptions, data structures, estimators, diagnostics, and failure modes.",
+    "colorToken": "track-a",
+    "entryNodes": [
+      "treatment-effects",
+      "selection-bias",
+      "dag-backdoor",
+      "difference-in-differences",
+      "iv-late"
+    ],
+    "route": [
+      {
+        "label": "estimand",
+        "ids": [
+          "treatment-effects",
+          "selection-bias"
+        ]
+      },
+      {
+        "label": "assumption",
+        "ids": [
+          "unconfoundedness",
+          "overlap-positivity",
+          "parallel-trends",
+          "exclusion-restriction"
+        ]
+      },
+      {
+        "label": "design",
+        "ids": [
+          "matching-weighting-aipw",
+          "iv-late",
+          "difference-in-differences",
+          "regression-discontinuity"
+        ]
+      },
+      {
+        "label": "diagnostic",
+        "ids": [
+          "event-study",
+          "sensitivity-analysis",
+          "bad-controls"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": "0",
+        "label": "estimand",
+        "note": "ATE, ATT, LATE, CATE 중 무엇인지 고정한다."
+      },
+      {
+        "year": "1",
+        "label": "identification",
+        "note": "가정을 먼저 적고 나서 추정량을 고른다."
+      },
+      {
+        "year": "2",
+        "label": "estimation",
+        "note": "회귀는 설계가 아니라 계산 장치다."
+      },
+      {
+        "year": "3",
+        "label": "sensitivity",
+        "note": "반증 가능성과 한계를 명시한다."
+      }
+    ]
+  },
+  {
+    "id": "ml-economics",
+    "title": "Machine Learning in Economics",
+    "subtitle": "ML as nuisance engine, heterogeneity engine, and policy engine",
+    "description": "Prediction versus causation, regularization bias, Double ML, CATE, and policy learning.",
+    "colorToken": "track-b",
+    "entryNodes": [
+      "prediction-vs-causation",
+      "regularization-bias",
+      "nuisance-functions",
+      "double-machine-learning",
+      "causal-forest"
+    ],
+    "route": [
+      {
+        "label": "target",
+        "ids": [
+          "prediction-vs-causation",
+          "treatment-effects",
+          "policy-learning"
+        ]
+      },
+      {
+        "label": "nuisance",
+        "ids": [
+          "nuisance-functions",
+          "orthogonal-score",
+          "cross-fitting"
+        ]
+      },
+      {
+        "label": "heterogeneity",
+        "ids": [
+          "causal-forest",
+          "policy-learning"
+        ]
+      },
+      {
+        "label": "failure",
+        "ids": [
+          "regularization-bias",
+          "leakage",
+          "black-box-policy-without-welfare"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": "0",
+        "label": "prediction target",
+        "note": "예측 타깃과 정책 타깃을 분리한다."
+      },
+      {
+        "year": "1",
+        "label": "nuisance learning",
+        "note": "ML은 nuisance function을 잘 추정하는 데 먼저 쓴다."
+      },
+      {
+        "year": "2",
+        "label": "orthogonalization",
+        "note": "DML은 cross-fitting과 orthogonal score가 핵심이다."
+      },
+      {
+        "year": "3",
+        "label": "policy rule",
+        "note": "CATE ranking은 welfare rule과 다르다."
+      }
+    ]
+  }
+]

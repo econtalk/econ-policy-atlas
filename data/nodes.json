@@ -1,0 +1,3628 @@
+[
+  {
+    "id": "causal-inference",
+    "title": "Causal Inference",
+    "type": "track",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Estimands, assumptions, data structures, estimators, diagnostics, and failure modes.",
+    "thesis": "Causal Inference 트랙은 개별 글 목록이 아니라 문제·데이터·수단·평가를 연결하는 지식 그래프다.",
+    "question": "이 트랙에서 어떤 문제를 어떤 데이터와 어떤 가정으로 해석할 것인가?",
+    "sections": [
+      {
+        "heading": "Route",
+        "body": "estimand → assumption → design → diagnostic"
+      }
+    ],
+    "children": [
+      "treatment-effects",
+      "selection-bias",
+      "dag-backdoor",
+      "difference-in-differences",
+      "iv-late"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "topic-dump-without-route",
+      "source-list-without-question"
+    ],
+    "papers": []
+  },
+  {
+    "id": "ml-economics",
+    "title": "Machine Learning in Economics",
+    "type": "track",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Prediction versus causation, regularization bias, Double ML, CATE, and policy learning.",
+    "thesis": "Machine Learning in Economics 트랙은 개별 글 목록이 아니라 문제·데이터·수단·평가를 연결하는 지식 그래프다.",
+    "question": "이 트랙에서 어떤 문제를 어떤 데이터와 어떤 가정으로 해석할 것인가?",
+    "sections": [
+      {
+        "heading": "Route",
+        "body": "target → nuisance → heterogeneity → failure"
+      }
+    ],
+    "children": [
+      "prediction-vs-causation",
+      "regularization-bias",
+      "nuisance-functions",
+      "double-machine-learning",
+      "causal-forest"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "topic-dump-without-route",
+      "source-list-without-question"
+    ],
+    "papers": []
+  },
+  {
+    "id": "treatment-effects",
+    "title": "ATE, ATT, CATE",
+    "type": "concept",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Different treatment-effect parameters answer different policy questions.",
+    "thesis": "A causal study without a named estimand is not a causal study; it is a coefficient hunt.",
+    "question": "Whose treatment effect are we trying to learn?",
+    "formula": "ATE = E[Y(1)-Y(0)], ATT = E[Y(1)-Y(0) | D=1], CATE(x) = E[Y(1)-Y(0) | X=x]",
+    "sections": [
+      {
+        "heading": "Interpretation",
+        "body": "ATE is population-wide. ATT is about the treated. CATE is conditional on observed features. A targeting rule usually needs CATE, not ATE."
+      },
+      {
+        "heading": "Design consequence",
+        "body": "The same data and estimator can be defensible for ATT but weak for ATE if overlap is poor."
+      }
+    ],
+    "children": [
+      "policy-learning"
+    ],
+    "prerequisites": [],
+    "assumptions": [
+      "sutva-consistency",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "estimand-drift",
+      "target-population-mismatch"
+    ],
+    "papers": []
+  },
+  {
+    "id": "selection-bias",
+    "title": "Selection Bias",
+    "type": "concept",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Observed treated and untreated units differ in ways that affect potential outcomes.",
+    "thesis": "The naïve difference in means mixes treatment effect and selection effect.",
+    "question": "Why is E[Y|D=1] - E[Y|D=0] usually not a causal effect?",
+    "formula": "E[Y|D=1] - E[Y|D=0] = ATT + {E[Y(0)|D=1] - E[Y(0)|D=0]}",
+    "sections": [
+      {
+        "heading": "Mechanism",
+        "body": "Treatment choice, eligibility, motivation, risk, and institutional screening can all correlate with untreated outcomes."
+      },
+      {
+        "heading": "Design consequence",
+        "body": "Adjustment only helps when the variables driving selection are observed, pre-treatment, and measured well."
+      }
+    ],
+    "children": [
+      "dag-backdoor",
+      "propensity-score",
+      "matching-weighting-aipw"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "unobserved-confounding",
+      "bad-controls",
+      "collider-bias"
+    ],
+    "simulator": {
+      "kind": "bias-decomposition",
+      "defaultParams": {
+        "tau": 2,
+        "selection": 1.5,
+        "noise": 1
+      }
+    },
+    "papers": [
+      "rosenbaum-rubin-1983"
+    ]
+  },
+  {
+    "id": "dag-backdoor",
+    "title": "DAG and Backdoor Adjustment",
+    "type": "concept",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "A graph discipline for deciding what to condition on and what to leave alone.",
+    "thesis": "Control variables are not automatically good; some controls open biasing paths.",
+    "question": "Which variables block confounding paths without conditioning on mediators or colliders?",
+    "formula": "P(Y(d)) = Σ_x P(Y | D=d, X=x)P(X=x) under a valid adjustment set X",
+    "sections": [
+      {
+        "heading": "Bad controls",
+        "body": "Post-treatment variables, mediators, and colliders can destroy the estimand even when they improve R²."
+      },
+      {
+        "heading": "Site pattern",
+        "body": "Every design page should name allowed controls, forbidden controls, and diagnostic variables separately."
+      }
+    ],
+    "children": [
+      "bad-controls",
+      "unconfoundedness",
+      "matching-weighting-aipw"
+    ],
+    "prerequisites": [
+      "selection-bias"
+    ],
+    "assumptions": [
+      "sutva-consistency"
+    ],
+    "failureModes": [
+      "bad-controls",
+      "collider-bias",
+      "overadjustment"
+    ],
+    "papers": []
+  },
+  {
+    "id": "bad-controls",
+    "title": "Bad Controls",
+    "type": "failure-mode",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Variables that make a regression look richer while corrupting the causal comparison.",
+    "thesis": "More controls do not mean more credibility.",
+    "question": "Is this variable pre-treatment, unaffected by treatment, and not a collider?",
+    "sections": [
+      {
+        "heading": "Common cases",
+        "body": "Mediators, post-treatment outcomes, sample-selection indicators, and variables affected by institutional assignment are frequent offenders."
+      },
+      {
+        "heading": "Editorial rule",
+        "body": "Every page with regression adjustment must include a bad-control warning box."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "dag-backdoor"
+    ],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "unconfoundedness",
+    "title": "Unconfoundedness / Conditional Exchangeability",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Treatment assignment is as good as random after conditioning on observed pre-treatment covariates.",
+    "thesis": "This assumption is design knowledge, not a regression output.",
+    "question": "After conditioning on X, would treated and untreated units have comparable potential outcomes?",
+    "formula": "(Y(1), Y(0)) ⟂ D | X",
+    "sections": [
+      {
+        "heading": "What supports it",
+        "body": "Institutional assignment rules, rich pre-treatment covariates, and credible overlap support the claim."
+      },
+      {
+        "heading": "What does not support it",
+        "body": "High predictive accuracy for Y does not prove no unobserved confounding."
+      }
+    ],
+    "children": [
+      "matching-weighting-aipw",
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "dag-backdoor"
+    ],
+    "assumptions": [
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "unobserved-confounding"
+    ],
+    "papers": [
+      "rosenbaum-rubin-1983"
+    ]
+  },
+  {
+    "id": "overlap-positivity",
+    "title": "Overlap / Positivity",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Every relevant covariate profile must have a nonzero chance of receiving each treatment state.",
+    "thesis": "No estimator rescues a causal comparison that the data never contain.",
+    "question": "For the policy-relevant population, do we observe credible treated and untreated analogues?",
+    "formula": "0 < P(D=1 | X=x) < 1 for relevant x",
+    "sections": [
+      {
+        "heading": "Diagnostic",
+        "body": "Inspect propensity-score overlap, weight tails, and trimmed-population implications."
+      },
+      {
+        "heading": "Design consequence",
+        "body": "Bad overlap often changes the estimand from ATE to an overlap-weighted or trimmed-population effect."
+      }
+    ],
+    "children": [
+      "propensity-score",
+      "matching-weighting-aipw"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "extrapolation",
+      "unstable-weights"
+    ],
+    "papers": [
+      "rosenbaum-rubin-1983"
+    ]
+  },
+  {
+    "id": "propensity-score",
+    "title": "Propensity Score",
+    "type": "estimator",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "The probability of treatment conditional on covariates; useful for balancing, matching, and weighting.",
+    "thesis": "A propensity score is a balancing device, not a magic correction for hidden confounding.",
+    "question": "Does the score balance pre-treatment covariates without creating extreme weights?",
+    "formula": "e(X) = P(D=1 | X)",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Matching, inverse-probability weighting, overlap diagnostics, and doubly robust estimation."
+      },
+      {
+        "heading": "Failure",
+        "body": "A well-calibrated propensity model can still fail if key confounders are unobserved."
+      }
+    ],
+    "children": [
+      "matching-weighting-aipw",
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "unstable-weights",
+      "poor-balance"
+    ],
+    "papers": [
+      "rosenbaum-rubin-1983"
+    ]
+  },
+  {
+    "id": "matching-weighting-aipw",
+    "title": "Matching, Weighting, AIPW",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "A family of estimators that use covariates to construct credible comparisons under selection-on-observables designs.",
+    "thesis": "These methods estimate causal effects only after the adjustment set and overlap problem have been solved.",
+    "question": "Are we balancing the right variables for the right estimand?",
+    "formula": "AIPW = μ1(X)-μ0(X)+D(Y-μ1(X))/e(X)-(1-D)(Y-μ0(X))/(1-e(X))",
+    "sections": [
+      {
+        "heading": "Estimator choice",
+        "body": "Matching emphasizes local comparability. Weighting targets a weighted population. AIPW combines outcome and treatment models."
+      },
+      {
+        "heading": "Diagnostic",
+        "body": "Report balance, overlap, effective sample size, and sensitivity to trimming."
+      }
+    ],
+    "children": [
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "unconfoundedness",
+      "overlap-positivity",
+      "propensity-score"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "unstable-weights",
+      "unobserved-confounding",
+      "model-misspecification"
+    ],
+    "papers": [
+      "rosenbaum-rubin-1983"
+    ]
+  },
+  {
+    "id": "iv-late",
+    "title": "Instrumental Variables and LATE",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Uses variation in treatment induced by an instrument to identify effects for compliers.",
+    "thesis": "An IV estimate is local to the margin moved by the instrument; do not sell it as a universal ATE.",
+    "question": "Who changes treatment status because of the instrument, and are exclusion and monotonicity defensible?",
+    "formula": "LATE = Cov(Y,Z) / Cov(D,Z)",
+    "sections": [
+      {
+        "heading": "Compliance types",
+        "body": "Compliers, always-takers, never-takers, and defiers are the units that make the IV estimand concrete."
+      },
+      {
+        "heading": "Failure",
+        "body": "Weak first stage, exclusion violations, and heterogeneous margins can make IV interpretation fragile."
+      }
+    ],
+    "children": [
+      "weak-instruments",
+      "exclusion-restriction",
+      "monotonicity"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [
+      "exclusion-restriction",
+      "monotonicity",
+      "instrument-independence"
+    ],
+    "failureModes": [
+      "weak-instruments",
+      "invalid-exclusion",
+      "wrong-margin"
+    ],
+    "simulator": {
+      "kind": "iv-compliance-console",
+      "defaultParams": {
+        "firstStage": 0.35,
+        "exclusionViolation": 0.0,
+        "complierShare": 0.5
+      }
+    },
+    "papers": [
+      "angrist-imbens-rubin-1996"
+    ]
+  },
+  {
+    "id": "difference-in-differences",
+    "title": "Difference-in-Differences",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Compares changes over time between treated and comparison groups under a parallel-trends logic.",
+    "thesis": "DiD is a design about counterfactual trends, not a ritual of adding group and time fixed effects.",
+    "question": "Would the treated group have followed the comparison group's trend absent treatment?",
+    "formula": "DiD = (Ȳ_T,post - Ȳ_T,pre) - (Ȳ_C,post - Ȳ_C,pre)",
+    "sections": [
+      {
+        "heading": "Design",
+        "body": "Pre-treatment trajectories, policy timing, anticipation, spillovers, and composition changes matter more than the regression label."
+      },
+      {
+        "heading": "Modern warning",
+        "body": "Staggered adoption with heterogeneous effects can make vanilla TWFE estimates hard to interpret."
+      }
+    ],
+    "children": [
+      "event-study",
+      "parallel-trends",
+      "staggered-did",
+      "twfe-warning"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [
+      "parallel-trends",
+      "no-anticipation",
+      "stable-composition"
+    ],
+    "failureModes": [
+      "differential-trends",
+      "anticipation",
+      "spillovers",
+      "negative-weights"
+    ],
+    "simulator": {
+      "kind": "did-event-study",
+      "defaultParams": {
+        "trendGap": 0,
+        "effectHeterogeneity": 0.5,
+        "anticipation": 0
+      }
+    },
+    "papers": [
+      "card-krueger-1994"
+    ]
+  },
+  {
+    "id": "event-study",
+    "title": "Event Study",
+    "type": "estimator",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "A dynamic DiD display that estimates relative-time coefficients around treatment onset.",
+    "thesis": "Event studies are diagnostics and estimators, but they are not a substitute for design credibility.",
+    "question": "Are pre-period coefficients informative about the specific counterfactual trend claim?",
+    "formula": "Y_it = α_i + λ_t + Σ_k β_k 1[t - G_i = k] + ε_it",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Show dynamics, anticipation, and pre-treatment patterns."
+      },
+      {
+        "heading": "Caution",
+        "body": "Insignificant pre-trends do not prove parallel trends; low power and bad comparison sets can hide violations."
+      }
+    ],
+    "children": [
+      "staggered-did",
+      "twfe-warning"
+    ],
+    "prerequisites": [
+      "difference-in-differences"
+    ],
+    "assumptions": [
+      "parallel-trends",
+      "no-anticipation"
+    ],
+    "failureModes": [
+      "low-power-pretrend-test",
+      "bad-reference-period"
+    ],
+    "papers": []
+  },
+  {
+    "id": "regression-discontinuity",
+    "title": "Regression Discontinuity",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Uses a discontinuous treatment assignment rule at a cutoff to estimate a local treatment effect.",
+    "thesis": "RD credibility lives in the local neighborhood around the cutoff.",
+    "question": "Are units just above and below the cutoff comparable, and can they manipulate the score?",
+    "formula": "τ_RD = lim_{x↓c} E[Y|X=x] - lim_{x↑c} E[Y|X=x]",
+    "sections": [
+      {
+        "heading": "Diagnostic",
+        "body": "Check running-variable density, covariate continuity, bandwidth sensitivity, and assignment rules."
+      },
+      {
+        "heading": "Scope",
+        "body": "RD estimates are local. Generalizing away from the cutoff needs a separate argument."
+      }
+    ],
+    "children": [
+      "local-treatment-effect",
+      "manipulation-test"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [
+      "continuity-at-cutoff",
+      "no-manipulation"
+    ],
+    "failureModes": [
+      "score-manipulation",
+      "bandwidth-mining",
+      "global-polynomial-abuse"
+    ],
+    "papers": []
+  },
+  {
+    "id": "synthetic-control",
+    "title": "Synthetic Control",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Builds a weighted combination of control units to approximate a treated unit before treatment.",
+    "thesis": "The pre-treatment fit is the design argument; the post-treatment gap is not credible without it.",
+    "question": "Can a convex donor pool reproduce the treated unit's pre-treatment path?",
+    "formula": "Y_1t(0) ≈ Σ_j w_j Y_jt, with w_j ≥ 0 and Σ_j w_j = 1",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Best for one or few treated aggregate units with rich pre-treatment time series."
+      },
+      {
+        "heading": "Failure",
+        "body": "Poor donor pool, interpolation failure, and post-treatment shocks unrelated to treatment weaken inference."
+      }
+    ],
+    "children": [
+      "placebo-tests",
+      "donor-pool"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [
+      "no-interference",
+      "good-pre-fit"
+    ],
+    "failureModes": [
+      "poor-pre-fit",
+      "bad-donor-pool"
+    ],
+    "papers": [
+      "abadie-diamond-hainmueller-2010"
+    ]
+  },
+  {
+    "id": "sensitivity-analysis",
+    "title": "Sensitivity Analysis",
+    "type": "checklist",
+    "track": "causal-inference",
+    "status": "seed",
+    "summary": "Asks how strong an unobserved violation would need to be to overturn the result.",
+    "thesis": "A credible result must survive explicit stress tests, not just model variants.",
+    "question": "Which identifying assumption is most fragile, and how much violation would matter?",
+    "sections": [
+      {
+        "heading": "Design-specific stress tests",
+        "body": "Use placebo outcomes, placebo timings, negative controls, trimming, Rosenbaum bounds, E-values, or bias formulas depending on the design."
+      },
+      {
+        "heading": "Editorial rule",
+        "body": "Every method page should end with a sensitivity checklist."
+      }
+    ],
+    "children": [
+      "negative-controls",
+      "placebo-tests"
+    ],
+    "prerequisites": [
+      "treatment-effects"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "fragile-identification",
+      "specification-shopping"
+    ],
+    "papers": []
+  },
+  {
+    "id": "prediction-vs-causation",
+    "title": "Prediction vs Causal Estimation",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Prediction estimates what will be observed; causal estimation asks what would happen under intervention.",
+    "thesis": "Prediction accuracy does not identify counterfactuals.",
+    "question": "Is the target a realized outcome, a structural parameter, a treatment effect, or a policy rule?",
+    "formula": "Prediction target: E[Y|X]. Causal target: E[Y(1)-Y(0)].",
+    "sections": [
+      {
+        "heading": "Separation",
+        "body": "A model can predict outcomes well by using variables that are illegal for causal adjustment."
+      },
+      {
+        "heading": "Design consequence",
+        "body": "Before ML, write the estimand and the admissible information set."
+      }
+    ],
+    "children": [
+      "regularization-bias",
+      "nuisance-functions",
+      "policy-learning"
+    ],
+    "prerequisites": [
+      "treatment-effects",
+      "selection-bias"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "post-treatment-leakage",
+      "proxy-discrimination",
+      "spurious-target"
+    ],
+    "papers": [
+      "mullainathan-spiess-2017",
+      "athey-imbens-2019"
+    ]
+  },
+  {
+    "id": "regularization-bias",
+    "title": "Regularization Bias",
+    "type": "failure-mode",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Shrinkage improves prediction but can distort causal or structural parameters if used naively.",
+    "thesis": "Regularization is useful for nuisance prediction; it is dangerous when it shrinks the target parameter itself.",
+    "question": "Which part of the model is nuisance and which part is the parameter of interest?",
+    "formula": "min_β Σ(Y-Xβ)^2 + λ||β||_1 can shrink target coefficients unless protected by design.",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Let ML flexibly estimate nuisance functions such as outcome regressions and propensities."
+      },
+      {
+        "heading": "Failure",
+        "body": "Blindly reading a lasso coefficient as a causal effect is usually indefensible."
+      }
+    ],
+    "children": [
+      "orthogonal-score",
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "prediction-vs-causation"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "target-shrinkage",
+      "omitted-confounder-by-penalty"
+    ],
+    "papers": [
+      "mullainathan-spiess-2017",
+      "chernozhukov-et-al-2018"
+    ]
+  },
+  {
+    "id": "nuisance-functions",
+    "title": "Nuisance Functions",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "High-dimensional functions needed to estimate the target but not themselves the target.",
+    "thesis": "ML earns its keep by estimating nuisance functions, not by replacing causal identification.",
+    "question": "Which components must be learned flexibly so the target parameter can be estimated cleanly?",
+    "formula": "Examples: m(X)=E[D|X], g(X)=E[Y|X], μ_d(X)=E[Y|D=d,X].",
+    "sections": [
+      {
+        "heading": "Examples",
+        "body": "Outcome regressions, propensity scores, conditional means, conditional variances, text-derived controls, and risk scores."
+      },
+      {
+        "heading": "Design consequence",
+        "body": "Nuisance functions should use pre-treatment information only unless the estimand explicitly allows otherwise."
+      }
+    ],
+    "children": [
+      "orthogonal-score",
+      "cross-fitting",
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "prediction-vs-causation"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "leakage",
+      "bad-controls",
+      "overfitting-nuisance"
+    ],
+    "papers": [
+      "chernozhukov-et-al-2018"
+    ]
+  },
+  {
+    "id": "orthogonal-score",
+    "title": "Orthogonal Score",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "A score function whose first-order sensitivity to nuisance estimation errors is zero around the truth.",
+    "thesis": "Orthogonality is the bias-control device that makes flexible nuisance estimation useful for causal parameters.",
+    "question": "Does the score protect θ from first-order nuisance error?",
+    "formula": "∂_η E[ψ(W; θ₀, η)] |_{η=η₀} = 0",
+    "sections": [
+      {
+        "heading": "Intuition",
+        "body": "Instead of demanding perfect nuisance estimates, construct the estimating equation so small nuisance errors matter less."
+      },
+      {
+        "heading": "Failure",
+        "body": "Orthogonality does not save a false identifying assumption or post-treatment leakage."
+      }
+    ],
+    "children": [
+      "double-machine-learning",
+      "cross-fitting"
+    ],
+    "prerequisites": [
+      "nuisance-functions",
+      "regularization-bias"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "wrong-score",
+      "nonorthogonal-plug-in"
+    ],
+    "papers": [
+      "chernozhukov-et-al-2018"
+    ]
+  },
+  {
+    "id": "cross-fitting",
+    "title": "Cross-Fitting",
+    "type": "technique",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Estimate nuisance functions on one fold and evaluate scores on held-out folds.",
+    "thesis": "Cross-fitting is a leakage-control protocol, not a decorative validation step.",
+    "question": "Were nuisance predictions for each observation produced by models that did not train on that observation?",
+    "formula": "For fold k: fit η̂^{-k} on I_k^c, evaluate ψ(W_i; θ, η̂^{-k}) for i∈I_k.",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Reduces overfitting bias when flexible learners estimate nuisance functions."
+      },
+      {
+        "heading": "Failure",
+        "body": "Feature engineering, target encoding, text embeddings, or imputation can leak across folds if done globally."
+      }
+    ],
+    "children": [
+      "double-machine-learning"
+    ],
+    "prerequisites": [
+      "nuisance-functions"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "leakage",
+      "bad-fold-splitting",
+      "cluster-leakage"
+    ],
+    "papers": [
+      "chernozhukov-et-al-2018"
+    ]
+  },
+  {
+    "id": "double-machine-learning",
+    "title": "Double / Debiased Machine Learning",
+    "type": "method",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "A framework for estimating low-dimensional causal parameters with flexible nuisance models.",
+    "thesis": "DML is not 'use random forest then regress'; it is orthogonal scoring plus cross-fitting around a named causal parameter.",
+    "question": "Can we use ML for nuisance functions while retaining valid estimation and inference for θ?",
+    "formula": "Y = θD + g(X) + ε; D = m(X) + v; θ̂ from residualized Y and D using out-of-fold ĝ, m̂.",
+    "sections": [
+      {
+        "heading": "Workflow",
+        "body": "Choose estimand → choose identifying assumption → define orthogonal score → fit nuisance functions out-of-fold → solve score → report inference and diagnostics."
+      },
+      {
+        "heading": "Failure",
+        "body": "DML does not fix unobserved confounding, bad overlap, post-treatment controls, or a vague estimand."
+      }
+    ],
+    "children": [
+      "causal-forest",
+      "policy-learning"
+    ],
+    "prerequisites": [
+      "unconfoundedness",
+      "overlap-positivity",
+      "nuisance-functions",
+      "orthogonal-score",
+      "cross-fitting"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity",
+      "sample-splitting-validity"
+    ],
+    "failureModes": [
+      "leakage",
+      "weak-overlap",
+      "bad-nuisance-features",
+      "inference-neglect"
+    ],
+    "simulator": {
+      "kind": "dml-bias-console",
+      "defaultParams": {
+        "nuisanceComplexity": 0.7,
+        "regularization": 0.4,
+        "crossFitting": true
+      }
+    },
+    "papers": [
+      "chernozhukov-et-al-2018"
+    ]
+  },
+  {
+    "id": "causal-forest",
+    "title": "Causal Forest",
+    "type": "method",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Forest-based estimation of heterogeneous treatment effects under causal identification assumptions.",
+    "thesis": "Causal forests estimate heterogeneity; they do not discover treatment effects from noncredible designs.",
+    "question": "Which covariates modify treatment effects, and is the heterogeneity policy-relevant?",
+    "formula": "τ(x)=E[Y(1)-Y(0)|X=x] estimated using honest trees / forests.",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Explore and estimate CATEs, subgroup effects, and targeting scores."
+      },
+      {
+        "heading": "Failure",
+        "body": "Noisy CATE ranks can mislead policy targeting when welfare, costs, or constraints are omitted."
+      }
+    ],
+    "children": [
+      "policy-learning",
+      "heterogeneous-treatment-effects"
+    ],
+    "prerequisites": [
+      "treatment-effects",
+      "unconfoundedness",
+      "overlap-positivity",
+      "double-machine-learning"
+    ],
+    "assumptions": [
+      "unconfoundedness",
+      "overlap-positivity"
+    ],
+    "failureModes": [
+      "noisy-ranking",
+      "support-violation",
+      "overinterpretation-of-splits"
+    ],
+    "papers": [
+      "wager-athey-2018",
+      "athey-imbens-2019"
+    ]
+  },
+  {
+    "id": "policy-learning",
+    "title": "Policy Learning",
+    "type": "method",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "Learns or evaluates treatment assignment rules under welfare, cost, and constraint objectives.",
+    "thesis": "The best CATE model is not automatically the best policy; welfare and constraints define the target.",
+    "question": "Which rule maximizes expected welfare subject to budget, capacity, fairness, and implementation constraints?",
+    "formula": "π*(x)=1{τ(x) > c(x)} under a simple cost threshold; richer welfare rules need richer objectives.",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Target interventions, allocate scarce resources, compare policy rules, and quantify value of information."
+      },
+      {
+        "heading": "Failure",
+        "body": "Targeting on biased CATEs can amplify inequity or optimize a proxy instead of welfare."
+      }
+    ],
+    "children": [
+      "welfare-objective",
+      "targeting-threshold"
+    ],
+    "prerequisites": [
+      "treatment-effects",
+      "causal-forest",
+      "prediction-vs-causation"
+    ],
+    "assumptions": [
+      "transportability",
+      "stable-policy-environment"
+    ],
+    "failureModes": [
+      "proxy-welfare",
+      "capacity-neglect",
+      "fairness-neglect",
+      "distribution-shift"
+    ],
+    "papers": [
+      "athey-imbens-2019",
+      "wager-athey-2018"
+    ]
+  },
+  {
+    "id": "parallel-trends",
+    "title": "Parallel Trends",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The treated group would have followed the comparison trend absent treatment.",
+    "thesis": "Parallel trends is about counterfactual untreated outcomes, not merely visual pre-trend similarity.",
+    "question": "What institutional or behavioral argument makes the comparison group's trend credible?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [
+      "difference-in-differences"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "differential-trends"
+    ],
+    "papers": [
+      "card-krueger-1994"
+    ]
+  },
+  {
+    "id": "exclusion-restriction",
+    "title": "Exclusion Restriction",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The instrument affects the outcome only through the treatment channel.",
+    "thesis": "Exclusion is usually the most contested IV assumption.",
+    "question": "Can the instrument move Y through any path other than D?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [
+      "iv-late"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "invalid-exclusion"
+    ],
+    "papers": [
+      "angrist-imbens-rubin-1996"
+    ]
+  },
+  {
+    "id": "monotonicity",
+    "title": "Monotonicity",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The instrument moves treatment in one direction; there are no defiers.",
+    "thesis": "Monotonicity defines the complier margin behind LATE.",
+    "question": "Could the instrument induce some units to move opposite the intended direction?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [
+      "iv-late"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "defiers"
+    ],
+    "papers": [
+      "angrist-imbens-rubin-1996"
+    ]
+  },
+  {
+    "id": "sutva-consistency",
+    "title": "SUTVA / Consistency",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Observed outcomes equal the relevant potential outcomes, and treatment versions/interference are controlled.",
+    "thesis": "You need to know what treatment means before estimating its effect.",
+    "question": "Are treatment versions, spillovers, and outcome definitions stable enough?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "interference",
+      "multiple-treatment-versions"
+    ],
+    "papers": []
+  },
+  {
+    "id": "weak-instruments",
+    "title": "Weak Instruments",
+    "type": "failure-mode",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The instrument barely moves treatment, making IV estimates unstable and biased in finite samples.",
+    "thesis": "The instrument barely moves treatment, making IV estimates unstable and biased in finite samples.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "instrument-independence",
+    "title": "Instrument Independence",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The instrument is as-good-as-random with respect to potential outcomes and relevant latent factors.",
+    "thesis": "The instrument is as-good-as-random with respect to potential outcomes and relevant latent factors.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "staggered-did",
+    "title": "Staggered DiD",
+    "type": "method",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Difference-in-differences with units treated at different times.",
+    "thesis": "Difference-in-differences with units treated at different times.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "negative-weights",
+      "heterogeneous-timing-bias",
+      "bad-comparison-groups"
+    ],
+    "papers": []
+  },
+  {
+    "id": "twfe-warning",
+    "title": "TWFE Warning",
+    "type": "failure-mode",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Two-way fixed effects can mix comparison groups and weights in hard-to-interpret ways under heterogeneous treatment effects.",
+    "thesis": "Two-way fixed effects can mix comparison groups and weights in hard-to-interpret ways under heterogeneous treatment effects.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "no-anticipation",
+    "title": "No Anticipation",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Units do not change outcomes before treatment because they expect the treatment.",
+    "thesis": "Units do not change outcomes before treatment because they expect the treatment.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "stable-composition",
+    "title": "Stable Composition",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Group membership and measurement composition do not change in ways that mimic treatment effects.",
+    "thesis": "Group membership and measurement composition do not change in ways that mimic treatment effects.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "local-treatment-effect",
+    "title": "Local Treatment Effect",
+    "type": "concept",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "A causal effect defined for the local subpopulation identified by a design.",
+    "thesis": "A causal effect defined for the local subpopulation identified by a design.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "manipulation-test",
+    "title": "Manipulation Test",
+    "type": "technique",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "A diagnostic for whether units sort around a cutoff or assignment rule.",
+    "thesis": "A diagnostic for whether units sort around a cutoff or assignment rule.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "continuity-at-cutoff",
+    "title": "Continuity at Cutoff",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Potential outcomes evolve smoothly through the RD cutoff absent treatment.",
+    "thesis": "Potential outcomes evolve smoothly through the RD cutoff absent treatment.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "no-manipulation",
+    "title": "No Manipulation",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Units cannot precisely manipulate the running variable around the RD cutoff.",
+    "thesis": "Units cannot precisely manipulate the running variable around the RD cutoff.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "placebo-tests",
+    "title": "Placebo Tests",
+    "type": "technique",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Use fake outcomes, fake groups, fake dates, or fake cutoffs to stress-test a design.",
+    "thesis": "Use fake outcomes, fake groups, fake dates, or fake cutoffs to stress-test a design.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "donor-pool",
+    "title": "Donor Pool",
+    "type": "concept",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The set of control units available to construct a synthetic comparison unit.",
+    "thesis": "The set of control units available to construct a synthetic comparison unit.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "no-interference",
+    "title": "No Interference",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "One unit’s treatment does not change another unit’s potential outcomes, or interference is explicitly modeled.",
+    "thesis": "One unit’s treatment does not change another unit’s potential outcomes, or interference is explicitly modeled.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "good-pre-fit",
+    "title": "Good Pre-Treatment Fit",
+    "type": "assumption",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "The comparison or synthetic control reproduces the treated unit’s pre-treatment path well enough to be credible.",
+    "thesis": "The comparison or synthetic control reproduces the treated unit’s pre-treatment path well enough to be credible.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "negative-controls",
+    "title": "Negative Controls",
+    "type": "technique",
+    "track": "causal-inference",
+    "status": "placeholder",
+    "summary": "Variables or outcomes that should not be affected by treatment, used to detect hidden bias.",
+    "thesis": "Variables or outcomes that should not be affected by treatment, used to detect hidden bias.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "sample-splitting-validity",
+    "title": "Sample-Splitting Validity",
+    "type": "assumption",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "Out-of-fold nuisance predictions are generated without leakage across observations or clusters.",
+    "thesis": "Out-of-fold nuisance predictions are generated without leakage across observations or clusters.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "heterogeneous-treatment-effects",
+    "title": "Heterogeneous Treatment Effects",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "Treatment effects vary across units or contexts and may be relevant for targeting.",
+    "thesis": "Treatment effects vary across units or contexts and may be relevant for targeting.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "welfare-objective",
+    "title": "Welfare Objective",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "The social objective that defines what a good policy rule means.",
+    "thesis": "The social objective that defines what a good policy rule means.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "targeting-threshold",
+    "title": "Targeting Threshold",
+    "type": "concept",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "A decision boundary that turns predicted gains, costs, or risks into treatment assignment.",
+    "thesis": "A decision boundary that turns predicted gains, costs, or risks into treatment assignment.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "transportability",
+    "title": "Transportability",
+    "type": "assumption",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "Evidence from one setting applies to the policy setting of interest under explicit conditions.",
+    "thesis": "Evidence from one setting applies to the policy setting of interest under explicit conditions.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "stable-policy-environment",
+    "title": "Stable Policy Environment",
+    "type": "assumption",
+    "track": "ml-economics",
+    "status": "placeholder",
+    "summary": "The learned policy is evaluated in an environment where behavior and constraints remain relevant.",
+    "thesis": "The learned policy is evaluated in an environment where behavior and constraints remain relevant.",
+    "question": "What must be checked before using this idea?",
+    "sections": [],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "economic-general",
+    "title": "경제일반",
+    "type": "track",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "국민계정, 물가·노동·성장, 시장구조, 공공재정, 분배, 금융시스템, 국제경제 데이터를 한 지도로 묶는다.",
+    "thesis": "경제일반 트랙은 개별 글 목록이 아니라 문제·데이터·수단·평가를 연결하는 지식 그래프다.",
+    "question": "이 트랙에서 어떤 문제를 어떤 데이터와 어떤 가정으로 해석할 것인가?",
+    "sections": [
+      {
+        "heading": "Route",
+        "body": "measure → mechanism → constraint"
+      }
+    ],
+    "children": [
+      "national-accounts",
+      "inflation-labor-growth",
+      "open-economy-macro",
+      "market-structure",
+      "public-finance",
+      "distributional-economics"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "topic-dump-without-route",
+      "source-list-without-question"
+    ],
+    "papers": []
+  },
+  {
+    "id": "economic-policy",
+    "title": "경제정책",
+    "type": "track",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "정책문제 정의부터 정책수단, 재정·규제·산업·노동·복지·기후정책, 비용편익, 영향평가, 정책메모까지 묶는다.",
+    "thesis": "경제정책 트랙은 개별 글 목록이 아니라 문제·데이터·수단·평가를 연결하는 지식 그래프다.",
+    "question": "이 트랙에서 어떤 문제를 어떤 데이터와 어떤 가정으로 해석할 것인가?",
+    "sections": [
+      {
+        "heading": "Route",
+        "body": "frame → choose → evaluate → write"
+      }
+    ],
+    "children": [
+      "policy-problem-framing",
+      "policy-instrument-taxonomy",
+      "fiscal-policy",
+      "industrial-policy",
+      "regulatory-impact-analysis",
+      "program-evaluation"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "topic-dump-without-route",
+      "source-list-without-question"
+    ],
+    "papers": []
+  },
+  {
+    "id": "development-finance",
+    "title": "개발금융 · MDB",
+    "type": "track",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WBG, IBRD/IDA, IFC, MIGA, 프로젝트 사이클, 결과프레임워크, ODA/IATI, 보증, 민간자본 동원, 부채 지속가능성, 기후금융을 다룬다.",
+    "thesis": "개발금융 · MDB 트랙은 개별 글 목록이 아니라 문제·데이터·수단·평가를 연결하는 지식 그래프다.",
+    "question": "이 트랙에서 어떤 문제를 어떤 데이터와 어떤 가정으로 해석할 것인가?",
+    "sections": [
+      {
+        "heading": "Route",
+        "body": "institution → instrument → cycle → results → data"
+      }
+    ],
+    "children": [
+      "world-bank-group",
+      "project-cycle",
+      "mdb-financing-instruments",
+      "results-framework",
+      "development-finance-data-stack",
+      "ieg-evaluation"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "topic-dump-without-route",
+      "source-list-without-question"
+    ],
+    "papers": []
+  },
+  {
+    "id": "economic-data-sources",
+    "title": "Economic Data Sources",
+    "type": "data-layer",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "경제일반 페이지의 데이터 포털, 지표, 단위, 업데이트 주기를 묶는 출발 노드.",
+    "thesis": "경제 해석은 데이터 포털 이름이 아니라 지표 정의, 단위, 표본, 업데이트 주기를 먼저 고정해야 한다.",
+    "question": "어떤 현상을 어떤 지표와 어느 시간 단위로 읽을 것인가?",
+    "sections": [
+      {
+        "heading": "Data contract",
+        "body": "각 데이터셋은 owner, unit, coverage, update cadence, caveat, use-case를 가져야 한다."
+      },
+      {
+        "heading": "Reader task",
+        "body": "그래프를 보기 전에 지표 정의와 denominator를 확인하게 만든다."
+      }
+    ],
+    "children": [
+      "wdi-databank",
+      "imf-data",
+      "oecd-data",
+      "kdi-kdevelopedia"
+    ],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "indicator-shopping",
+      "unit-confusion"
+    ],
+    "papers": [
+      "world-bank-wdi",
+      "imf-data-portal",
+      "oecd-data-explorer"
+    ]
+  },
+  {
+    "id": "national-accounts",
+    "title": "National Accounts",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "GDP, GNI, consumption, investment, government, net exports를 같은 회계식 안에서 읽는다.",
+    "thesis": "GDP는 성장의 이름표가 아니라 생산·소득·지출을 맞추는 회계 시스템이다.",
+    "question": "성장률, 소득, 지출 중 무엇을 비교하고 있는가?",
+    "formula": "Y = C + I + G + NX; real = nominal / price index",
+    "sections": [
+      {
+        "heading": "Core distinction",
+        "body": "명목, 실질, per capita, PPP, seasonally adjusted 여부를 분리한다."
+      },
+      {
+        "heading": "Policy reading",
+        "body": "성장률만 보지 말고 수요항목, 교역조건, 노동공급, 생산성 기여를 분해한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "nominal-real-confusion",
+      "level-growth-confusion"
+    ],
+    "papers": [
+      "world-bank-wdi",
+      "imf-weo"
+    ]
+  },
+  {
+    "id": "inflation-labor-growth",
+    "title": "Inflation, Labor, Growth",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "물가, 고용, 실질임금, 생산성, 성장 사이의 기본 관계를 묶는 노드.",
+    "thesis": "물가와 고용을 따로 읽으면 정책 판단이 얕아진다; 실질소득과 생산성 경로까지 같이 봐야 한다.",
+    "question": "이 경제의 제약은 수요 부족인가, 공급 병목인가, 생산성 둔화인가?",
+    "sections": [
+      {
+        "heading": "Signal set",
+        "body": "CPI/PCE, core inflation, unemployment, participation, real wage, productivity를 같은 판에 둔다."
+      },
+      {
+        "heading": "Failure mode",
+        "body": "물가상승률 하나로 경기상황 전체를 판단하지 않는다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "national-accounts"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "single-indicator-diagnosis",
+      "composition-neglect"
+    ],
+    "papers": [
+      "imf-weo",
+      "oecd-main-economic-indicators"
+    ]
+  },
+  {
+    "id": "open-economy-macro",
+    "title": "Open Economy Macro",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "환율, 경상수지, 자본흐름, 외채, 외환보유액을 연결해 읽는 노드.",
+    "thesis": "개방경제에서는 내수정책도 환율, 자본흐름, 외채 제약을 통과한다.",
+    "question": "대외부문의 취약성은 가격 문제인가, 만기·통화 미스매치 문제인가?",
+    "sections": [
+      {
+        "heading": "External balance",
+        "body": "CA, capital account, reserves, external debt, exchange-rate regime을 함께 본다."
+      },
+      {
+        "heading": "Policy tension",
+        "body": "환율 안정, 인플레, 성장, 금융안정은 동시에 달성하기 어렵다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "national-accounts"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "closed-economy-bias",
+      "reserve-number-fetish"
+    ],
+    "papers": [
+      "imf-data-portal",
+      "world-bank-international-debt-statistics"
+    ]
+  },
+  {
+    "id": "market-structure",
+    "title": "Market Structure",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "완전경쟁, 독점, 과점, 플랫폼, 네트워크효과, 진입장벽을 정책 문제로 연결한다.",
+    "thesis": "가격이 높다는 사실만으로 정책개입이 정당화되지 않는다; 시장지배력, 외부성, 정보비대칭을 구분해야 한다.",
+    "question": "이 시장의 비효율은 시장실패인가, 규제실패인가, 자연적 비용구조인가?",
+    "sections": [
+      {
+        "heading": "Diagnosis",
+        "body": "시장획정, concentration, mark-up, switching cost, network effect를 확인한다."
+      },
+      {
+        "heading": "Policy bridge",
+        "body": "경쟁정책, 산업정책, 소비자보호정책으로 분기한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "price-level-moralism",
+      "market-definition-error"
+    ],
+    "papers": [
+      "tirole-1988-industrial-organization"
+    ]
+  },
+  {
+    "id": "public-finance",
+    "title": "Public Finance",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "조세, 지출, 부채, 이전, 공공재 공급, 재정 지속가능성을 연결한다.",
+    "thesis": "재정정책은 지출 의지가 아니라 조세 기반, 부채 제약, 배분 효과, 정치경제의 결합이다.",
+    "question": "정책의 재원, 귀착, 지속가능성은 무엇인가?",
+    "sections": [
+      {
+        "heading": "Budget lens",
+        "body": "revenue, expenditure, deficit, debt, contingent liabilities를 한 프레임에 둔다."
+      },
+      {
+        "heading": "Incidence",
+        "body": "법적 부담자와 경제적 부담자를 구분한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "national-accounts"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "free-lunch-fiscal-policy",
+      "statutory-incidence-confusion"
+    ],
+    "papers": [
+      "musgrave-public-finance",
+      "imf-fiscal-monitor"
+    ]
+  },
+  {
+    "id": "distributional-economics",
+    "title": "Distributional Economics",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "소득·자산 분포, 빈곤, 불평등, 재분배, 세대·지역 격차를 다룬다.",
+    "thesis": "평균 성장률은 정책의 승자와 패자를 숨긴다; 분포와 이동성을 동시에 봐야 한다.",
+    "question": "누가 이익을 보고 누가 비용을 부담하는가?",
+    "sections": [
+      {
+        "heading": "Metrics",
+        "body": "Gini, poverty rate, income share, percentile growth, consumption vs income을 구분한다."
+      },
+      {
+        "heading": "Data caveat",
+        "body": "가구조사, 행정자료, 국민계정의 커버리지 차이를 명시한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "average-only-policy",
+      "survey-national-account-gap"
+    ],
+    "papers": [
+      "world-bank-pip",
+      "atkinson-inequality"
+    ]
+  },
+  {
+    "id": "financial-system",
+    "title": "Financial System",
+    "type": "concept",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "은행, 자본시장, 신용, 금리, 금융안정, 포용금융을 정책과 연결한다.",
+    "thesis": "금융은 성장의 윤활유이면서 위기의 증폭기다; 접근성, 위험, 인센티브를 동시에 봐야 한다.",
+    "question": "금융제약은 신용공급, 수요, 담보, 정보, 규제 중 어디서 발생하는가?",
+    "sections": [
+      {
+        "heading": "Lens",
+        "body": "credit-to-GDP, NPL, spread, maturity, collateral, financial inclusion을 함께 본다."
+      },
+      {
+        "heading": "Policy bridge",
+        "body": "금융포용, 보증, 규제완화, 감독강화는 서로 다른 문제에 대응한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [
+      "credit-volume-fetish",
+      "risk-transfer-blindness"
+    ],
+    "papers": [
+      "world-bank-global-financial-development"
+    ]
+  },
+  {
+    "id": "policy-problem-framing",
+    "title": "Policy Problem Framing",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "정책문제를 증상, 원인, 대상, 제약, 반사실로 쪼개는 첫 단계.",
+    "thesis": "정책은 해결책 제안으로 시작하지 않는다; 문제의 단위와 원인 가설을 먼저 고정한다.",
+    "question": "정책문제는 누구의 어떤 상태가 어떤 기준 대비 나쁜 것인가?",
+    "sections": [
+      {
+        "heading": "Five fields",
+        "body": "target population, outcome gap, mechanism, constraint, counterfactual을 채운다."
+      },
+      {
+        "heading": "Link rule",
+        "body": "이 노드가 없으면 어떤 정책수단 페이지도 공개하지 않는다."
+      }
+    ],
+    "children": [
+      "market-failure-diagnosis",
+      "government-failure",
+      "policy-instrument-taxonomy"
+    ],
+    "prerequisites": [
+      "economic-general"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "solutionism",
+      "target-population-drift"
+    ],
+    "papers": [
+      "bardach-policy-analysis"
+    ]
+  },
+  {
+    "id": "market-failure-diagnosis",
+    "title": "Market Failure Diagnosis",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "외부성, 공공재, 정보비대칭, 시장지배력, 조정실패를 구분한다.",
+    "thesis": "시장실패의 종류가 정책수단을 결정한다; 모든 문제를 보조금이나 규제로 밀어붙이면 안 된다.",
+    "question": "어떤 실패가 관측 가능한 왜곡을 만들고 있는가?",
+    "sections": [
+      {
+        "heading": "Taxonomy",
+        "body": "externality, public good, asymmetric information, market power, coordination failure."
+      },
+      {
+        "heading": "Evidence",
+        "body": "진단에는 가격, 수량, 비용, 접근성, 행태 자료가 필요하다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "market-structure"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "generic-market-failure-label",
+      "instrument-before-diagnosis"
+    ],
+    "papers": [
+      "stiglitz-economics-public-sector"
+    ]
+  },
+  {
+    "id": "government-failure",
+    "title": "Government Failure",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "정책개입이 행정역량, 정보, 포획, 집행비용, 정치경제 때문에 실패하는 경우.",
+    "thesis": "시장실패가 있어도 정부개입이 자동으로 우월하지 않다.",
+    "question": "정부가 이 문제를 더 낮은 비용으로 더 잘 고칠 역량이 있는가?",
+    "sections": [
+      {
+        "heading": "Failure sources",
+        "body": "capture, leakage, targeting error, administrative burden, corruption, time inconsistency."
+      },
+      {
+        "heading": "Design response",
+        "body": "단순한 규칙, 투명한 데이터, 파일럿, 감사, 평가를 설계에 넣는다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": [
+      "wolf-government-failure"
+    ]
+  },
+  {
+    "id": "policy-instrument-taxonomy",
+    "title": "Policy Instrument Taxonomy",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "세금, 보조금, 규제, 정보제공, 공공공급, 금융수단, 넛지, 법집행을 비교한다.",
+    "thesis": "정책수단은 아이디어가 아니라 인센티브와 제약을 바꾸는 장치다.",
+    "question": "이 문제에는 가격을 바꿀 것인가, 수량을 제한할 것인가, 정보를 바꿀 것인가, 직접 공급할 것인가?",
+    "sections": [
+      {
+        "heading": "Instrument families",
+        "body": "tax/subsidy, mandate/ban, disclosure, procurement, public provision, guarantee, insurance."
+      },
+      {
+        "heading": "Trade-off",
+        "body": "정확성, 행정비용, 정치수용성, 재정비용, 왜곡을 같이 본다."
+      }
+    ],
+    "children": [
+      "fiscal-policy",
+      "industrial-policy",
+      "competition-policy",
+      "social-protection",
+      "climate-policy"
+    ],
+    "prerequisites": [
+      "policy-problem-framing"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "instrument-shopping",
+      "implementation-neglect"
+    ],
+    "papers": [
+      "hood-policy-instruments"
+    ]
+  },
+  {
+    "id": "fiscal-policy",
+    "title": "Fiscal Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "조세, 지출, 이전, 자동안정화, 재정승수, 부채 제약을 연결한다.",
+    "thesis": "재정정책은 경기대응과 구조개혁을 동시에 말할 수 있지만, 재원과 지속가능성을 피할 수 없다.",
+    "question": "이 재정수단은 수요관리, 재분배, 공공투자, 시장교정 중 무엇을 목표로 하는가?",
+    "sections": [
+      {
+        "heading": "Design variables",
+        "body": "targeting, timing, multiplier, leakage, debt path."
+      },
+      {
+        "heading": "Diagnostics",
+        "body": "output gap, inflation, debt service, distributional incidence를 같이 본다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "public-finance",
+      "policy-instrument-taxonomy"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "multiplier-overclaim",
+      "debt-service-neglect"
+    ],
+    "papers": [
+      "imf-fiscal-monitor"
+    ]
+  },
+  {
+    "id": "monetary-policy-transmission",
+    "title": "Monetary Policy Transmission",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "정책금리, 신용, 환율, 기대, 자산가격 경로를 통해 물가와 산출에 미치는 효과를 읽는다.",
+    "thesis": "금리 변경은 단일 채널이 아니다; 금융구조와 기대 형성 방식에 따라 효과가 갈라진다.",
+    "question": "이 경제에서 금리 변화는 어느 채널을 통해 가장 크게 작동하는가?",
+    "sections": [
+      {
+        "heading": "Channels",
+        "body": "interest-rate, credit, exchange-rate, asset-price, expectations."
+      },
+      {
+        "heading": "Caveat",
+        "body": "개방경제와 부채구조에서는 환율·금융안정 채널이 크게 작동한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "inflation-labor-growth",
+      "financial-system"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "single-channel-story",
+      "expectations-neglect"
+    ],
+    "papers": [
+      "bernanke-gertler-1995-credit-channel"
+    ]
+  },
+  {
+    "id": "industrial-policy",
+    "title": "Industrial Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "전략산업, 학습외부성, 조정실패, 공급망, 보조금, 성과조건을 다룬다.",
+    "thesis": "산업정책은 국가가 승자를 맞히는 문제가 아니라 학습외부성과 조정실패를 얼마나 검증가능하게 다루는가의 문제다.",
+    "question": "정책수단이 어떤 시장실패를 해결하며, 실패하면 어떻게 중단할 것인가?",
+    "sections": [
+      {
+        "heading": "Design",
+        "body": "targeting, sunset clause, performance condition, competition discipline."
+      },
+      {
+        "heading": "Evaluation",
+        "body": "기업성과보다 spillover, productivity, additionality를 본다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "market-failure-diagnosis",
+      "policy-instrument-taxonomy"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "winner-picking-without-exit",
+      "capture-risk"
+    ],
+    "papers": [
+      "rodrik-industrial-policy"
+    ]
+  },
+  {
+    "id": "competition-policy",
+    "title": "Competition Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "시장획정, 지배력, 담합, 기업결합, 플랫폼 규제를 다룬다.",
+    "thesis": "경쟁정책은 큰 기업을 벌주는 제도가 아니라 시장지배력과 소비자후생, 혁신동학을 분석하는 제도다.",
+    "question": "경쟁 제한의 근거와 피해 메커니즘은 무엇인가?",
+    "sections": [
+      {
+        "heading": "Evidence",
+        "body": "market definition, diversion ratio, HHI, markup, entry barrier, data advantage."
+      },
+      {
+        "heading": "Remedy",
+        "body": "구조적 조치와 행태적 조치의 집행가능성을 비교한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "market-structure"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "size-equals-harm",
+      "remedy-unenforceability"
+    ],
+    "papers": [
+      "tirole-1988-industrial-organization"
+    ]
+  },
+  {
+    "id": "labor-market-policy",
+    "title": "Labor Market Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "고용보호, 최저임금, 직업훈련, 실업보험, 이주, 노동공급을 다룬다.",
+    "thesis": "노동정책은 고용률 하나가 아니라 임금, 질, 매칭, 숙련, 보호를 동시에 본다.",
+    "question": "문제는 노동수요, 노동공급, 매칭, 숙련, 교섭력 중 어디에 있는가?",
+    "sections": [
+      {
+        "heading": "Design lens",
+        "body": "target group, training content, employer incentives, take-up, displacement."
+      },
+      {
+        "heading": "Evaluation lens",
+        "body": "earnings, employment, hours, job quality, fiscal cost를 함께 본다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "inflation-labor-growth",
+      "program-evaluation"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "employment-only-evaluation",
+      "general-equilibrium-neglect"
+    ],
+    "papers": [
+      "card-krueger-1994"
+    ]
+  },
+  {
+    "id": "social-protection",
+    "title": "Social Protection",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "현금이전, 사회보험, 타깃팅, 조건부 지원, 안전망을 다룬다.",
+    "thesis": "사회보호는 복지 지출이 아니라 위험공유와 빈곤완화의 제도 설계다.",
+    "question": "이 제도는 누구의 어떤 위험을 어떤 조건으로 분담하는가?",
+    "sections": [
+      {
+        "heading": "Targeting",
+        "body": "means test, categorical targeting, self-targeting, universalism을 비교한다."
+      },
+      {
+        "heading": "Evaluation",
+        "body": "coverage, leakage, adequacy, labor disincentive, fiscal sustainability를 본다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "distributional-economics",
+      "policy-instrument-taxonomy"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "targeting-metric-myopia",
+      "takeup-neglect"
+    ],
+    "papers": [
+      "world-bank-social-protection"
+    ]
+  },
+  {
+    "id": "housing-policy",
+    "title": "Housing Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "공급규제, 임대시장, 금융, 세제, 공공주택, 지역 불균형을 연결한다.",
+    "thesis": "주택문제는 가격만의 문제가 아니라 토지이용, 금융, 공급탄력성, 분배가 결합된 문제다.",
+    "question": "병목은 토지공급, 건설비용, 금융제약, 조세왜곡, 수요집중 중 어디인가?",
+    "sections": [
+      {
+        "heading": "Instrument map",
+        "body": "zoning, property tax, rent regulation, vouchers, public housing, mortgage rules."
+      },
+      {
+        "heading": "Risk",
+        "body": "단기 가격안정과 장기 공급확대가 충돌할 수 있다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "market-structure",
+      "public-finance"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "demand-subsidy-without-supply",
+      "price-control-blindness"
+    ],
+    "papers": []
+  },
+  {
+    "id": "climate-policy",
+    "title": "Climate Policy",
+    "type": "policy-instrument",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "탄소가격, 보조금, 규제, 전환금융, 적응, 분배보상을 연결한다.",
+    "thesis": "기후정책은 감축량만이 아니라 비용, 누가 부담하는가, 투자동원, 적응을 같이 봐야 한다.",
+    "question": "정책은 mitigation, adaptation, resilience, just transition 중 무엇을 주 목표로 하는가?",
+    "sections": [
+      {
+        "heading": "Instrument map",
+        "body": "carbon price, standard, subsidy, public investment, green finance, insurance."
+      },
+      {
+        "heading": "Evaluation",
+        "body": "emissions, resilience, energy access, fiscal cost, distributional impact를 같이 둔다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "policy-instrument-taxonomy",
+      "public-finance"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "emissions-only-lens",
+      "greenwashing-risk"
+    ],
+    "papers": [
+      "world-bank-climate-finance"
+    ]
+  },
+  {
+    "id": "regulatory-impact-analysis",
+    "title": "Regulatory Impact Analysis",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "규제 목적, 대안, 비용·편익, 이해관계자, 집행가능성을 비교하는 정책문서 구조.",
+    "thesis": "규제는 좋은 의도로 정당화되지 않는다; 대안 대비 순편익과 집행가능성을 입증해야 한다.",
+    "question": "규제안은 무규제, 정보공개, 세금·보조금, 자율규제보다 나은가?",
+    "sections": [
+      {
+        "heading": "Required fields",
+        "body": "problem, objective, options, impact, consultation, enforcement, review."
+      },
+      {
+        "heading": "Evidence",
+        "body": "정성 근거와 정량 근거를 분리하고 uncertainty를 표시한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "policy-problem-framing",
+      "cost-benefit-analysis"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "one-option-ria",
+      "compliance-cost-neglect"
+    ],
+    "papers": [
+      "oecd-ria"
+    ]
+  },
+  {
+    "id": "cost-benefit-analysis",
+    "title": "Cost-Benefit Analysis",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "사회적 비용과 편익을 시간, 위험, 분배를 반영해 비교하는 기본 틀.",
+    "thesis": "CBA는 숫자 장식이 아니라 대안 비교와 민감도 분석을 강제하는 언어다.",
+    "question": "어떤 비용과 편익이 누구에게 언제 발생하며, 할인율과 불확실성은 무엇인가?",
+    "formula": "NPV = Σ_t (Benefit_t - Cost_t) / (1+r)^t",
+    "sections": [
+      {
+        "heading": "Inputs",
+        "body": "baseline, alternatives, unit values, discount rate, uncertainty, distribution weights."
+      },
+      {
+        "heading": "Caveat",
+        "body": "측정할 수 없는 효과도 누락하지 말고 별도 레이어로 둔다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "policy-problem-framing"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "single-npv-overclaim",
+      "nonmarket-value-omission"
+    ],
+    "papers": [
+      "boardman-cba"
+    ]
+  },
+  {
+    "id": "program-evaluation",
+    "title": "Program Evaluation",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "정책·사업의 성과를 theory of change, counterfactual, implementation evidence로 평가한다.",
+    "thesis": "평가는 사업 종료 뒤 보고서가 아니라 설계 단계에서 counterfactual과 성과지표를 심는 일이다.",
+    "question": "무엇이 작동했는지, 누구에게 작동했는지, 왜 작동했는지 어떻게 알 것인가?",
+    "sections": [
+      {
+        "heading": "Evaluation chain",
+        "body": "logic model → outcome indicators → identification strategy → implementation data → learning loop."
+      },
+      {
+        "heading": "Method bridge",
+        "body": "RCT, DiD, RD, IV, DML은 평가 질문에 맞춰 선택한다."
+      }
+    ],
+    "children": [
+      "logic-model",
+      "result-indicators"
+    ],
+    "prerequisites": [
+      "causal-inference"
+    ],
+    "assumptions": [
+      "treatment-effects"
+    ],
+    "failureModes": [
+      "activity-output-confusion",
+      "attribution-vs-contribution"
+    ],
+    "papers": [
+      "gertler-impact-evaluation"
+    ]
+  },
+  {
+    "id": "logic-model",
+    "title": "Logic Model / Theory of Change",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "input, activity, output, outcome, impact, assumption을 연결하는 사업 설계 언어.",
+    "thesis": "성과 프레임워크는 indicator list가 아니라 인과 가설의 압축판이다.",
+    "question": "어떤 활동이 어떤 중간산출을 거쳐 어떤 성과로 이어진다고 주장하는가?",
+    "sections": [
+      {
+        "heading": "Structure",
+        "body": "inputs → activities → outputs → intermediate outcomes → final outcomes → impact."
+      },
+      {
+        "heading": "Assumption field",
+        "body": "각 화살표마다 외부조건과 실패 가능성을 적는다."
+      }
+    ],
+    "children": [
+      "result-indicators"
+    ],
+    "prerequisites": [
+      "policy-problem-framing"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "indicator-list-without-causal-chain",
+      "output-as-impact"
+    ],
+    "papers": [
+      "gertler-impact-evaluation"
+    ]
+  },
+  {
+    "id": "result-indicators",
+    "title": "Result Indicators",
+    "type": "metric",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "input, output, outcome, impact 지표를 구분하고 기준선·목표·측정주기를 정한다.",
+    "thesis": "좋은 지표는 측정 가능한 숫자가 아니라 의사결정을 바꾸는 숫자다.",
+    "question": "이 지표가 좋아져도 실제 welfare가 좋아졌다고 말할 수 있는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "definition, baseline, target, frequency, data source, owner, disaggregation."
+      },
+      {
+        "heading": "Caveat",
+        "body": "Goodhart's law와 metric gaming을 전제로 설계한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "logic-model"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "metric-target-mismatch",
+      "goodhart-law"
+    ],
+    "papers": [
+      "world-bank-scorecard-2024"
+    ]
+  },
+  {
+    "id": "policy-memo-anatomy",
+    "title": "Policy Memo Anatomy",
+    "type": "framework",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "공무원·정책분석가용 정책메모를 문제, 옵션, 근거, 리스크, 결정요청으로 구조화한다.",
+    "thesis": "정책메모는 지식을 보여주는 문서가 아니라 결정을 좁히는 문서다.",
+    "question": "결정권자가 지금 선택해야 하는 옵션과 trade-off는 무엇인가?",
+    "sections": [
+      {
+        "heading": "Template",
+        "body": "decision request, problem, options, recommendation, evidence, fiscal/legal risk, implementation plan."
+      },
+      {
+        "heading": "Standard",
+        "body": "한 문단에 주장 하나, 표 하나에 판단 하나만 둔다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "policy-problem-framing",
+      "policy-instrument-taxonomy"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "literature-review-memo",
+      "no-decision-request"
+    ],
+    "papers": [
+      "bardach-policy-analysis"
+    ]
+  },
+  {
+    "id": "attribution-vs-contribution",
+    "title": "Attribution vs Contribution",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "사업성과를 온전히 사업 때문이라고 주장할 수 있는지와 기여했다고 말할 수 있는지를 구분한다.",
+    "thesis": "모든 성과보고가 impact evaluation은 아니다.",
+    "question": "관측된 변화에서 사업이 만든 부분을 어떻게 분리할 수 있는가?",
+    "sections": [
+      {
+        "heading": "Diagnostic",
+        "body": "counterfactual이 있으면 attribution에 접근하고, 없으면 contribution narrative와 process evidence를 분리한다."
+      },
+      {
+        "heading": "Use",
+        "body": "개발사업, 정책평가, 성과관리에서 과장된 impact claim을 막는다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "program-evaluation"
+    ],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": [
+      "gertler-impact-evaluation"
+    ]
+  },
+  {
+    "id": "metric-target-mismatch",
+    "title": "Metric-Target Mismatch",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "측정지표가 실제 정책목표와 어긋나 성과관리가 왜곡되는 실패.",
+    "thesis": "측정 가능한 것을 목표로 삼는 순간, 목표가 측정치로 축소된다.",
+    "question": "지표 개선이 실질적 후생 개선을 대체하고 있지 않은가?",
+    "sections": [
+      {
+        "heading": "Symptoms",
+        "body": "output 지표가 outcome으로 포장되고, 쉬운 대상만 선별되며, 질이 희생된다."
+      },
+      {
+        "heading": "Control",
+        "body": "지표 계층, 독립 검증, 부작용 지표, qualitative evidence를 함께 둔다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "result-indicators"
+    ],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "world-bank-group",
+    "title": "World Bank Group",
+    "type": "institution",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "IBRD, IDA, IFC, MIGA, ICSID를 하나의 개발금융 생태계로 읽는 출발 노드.",
+    "thesis": "World Bank Group은 하나의 은행이 아니라 공공부문 대출, 양허성 지원, 민간투자, 보증, 분쟁해결 기능의 묶음이다.",
+    "question": "어떤 기관이 어떤 위험을 어떤 재원으로 다루는가?",
+    "sections": [
+      {
+        "heading": "Institution map",
+        "body": "IBRD/IDA는 주권정부 중심, IFC는 민간부문, MIGA는 보증·위험완화, ICSID는 투자분쟁 해결."
+      },
+      {
+        "heading": "Reader task",
+        "body": "프로젝트를 읽을 때 institution, product line, borrower/client, commitment, disbursement, results를 분리한다."
+      }
+    ],
+    "children": [
+      "ibrd-ida",
+      "ifc-private-sector",
+      "miga-guarantees",
+      "project-cycle"
+    ],
+    "prerequisites": [
+      "development-finance"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "world-bank-as-single-actor",
+      "commitment-as-impact"
+    ],
+    "papers": [
+      "world-bank-group-basics",
+      "world-bank-projects-ops-resource"
+    ]
+  },
+  {
+    "id": "ibrd-ida",
+    "title": "IBRD / IDA",
+    "type": "institution",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "중소득국·저소득국에 대한 World Bank의 주권대출, 크레딧, 보조금 창구.",
+    "thesis": "IBRD와 IDA의 차이는 단순 금리 차이가 아니라 국가의 소득·신용위험·부채지속가능성·양허성 구조의 차이다.",
+    "question": "이 국가는 어떤 조건의 공공개발재원을 감당할 수 있는가?",
+    "sections": [
+      {
+        "heading": "Products",
+        "body": "IBRD loan, IDA credit, IDA grant, guarantee, policy-based financing."
+      },
+      {
+        "heading": "Constraint",
+        "body": "debt sustainability, country allocation, policy performance, implementation capacity를 같이 본다."
+      }
+    ],
+    "children": [
+      "ida-grants-credits",
+      "policy-based-financing",
+      "sovereign-debt-sustainability"
+    ],
+    "prerequisites": [
+      "world-bank-group"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "concessionality-blindness",
+      "debt-distress-neglect"
+    ],
+    "papers": [
+      "world-bank-financial-products"
+    ]
+  },
+  {
+    "id": "ifc-private-sector",
+    "title": "IFC Private Sector Finance",
+    "type": "institution",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "개발도상국 민간부문 투자, 대출, 지분, 자문, mobilization을 다룬다.",
+    "thesis": "IFC식 개발금융은 민간수익성과 개발효과가 동시에 성립해야 한다; 둘 중 하나만 있으면 목적이 무너진다.",
+    "question": "민간투자가 왜 스스로 일어나지 않았고, IFC가 무엇을 추가로 만들 수 있는가?",
+    "sections": [
+      {
+        "heading": "Additionality",
+        "body": "financial additionality와 non-financial additionality를 분리한다."
+      },
+      {
+        "heading": "Metrics",
+        "body": "jobs, access, emissions, investment mobilized, productivity, inclusion을 목적별로 둔다."
+      }
+    ],
+    "children": [
+      "private-capital-mobilization"
+    ],
+    "prerequisites": [
+      "world-bank-group",
+      "financial-system"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "private-profit-as-development",
+      "additionality-overclaim"
+    ],
+    "papers": [
+      "ifc-annual-report"
+    ]
+  },
+  {
+    "id": "miga-guarantees",
+    "title": "MIGA Guarantees",
+    "type": "institution",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "정치위험보험, 신용보강, 보증으로 개발도상국 투자를 촉진하는 기능.",
+    "thesis": "보증은 돈을 직접 주는 것이 아니라 위험의 배분을 바꿔 자본비용과 투자 가능성을 바꾸는 장치다.",
+    "question": "어떤 위험이 민간자본을 막고 있으며, 보증이 그 위험을 누구에게 이전하는가?",
+    "sections": [
+      {
+        "heading": "Risks",
+        "body": "political risk, expropriation, breach of contract, transfer restriction, war/civil disturbance."
+      },
+      {
+        "heading": "Caveat",
+        "body": "보증은 contingent liability와 moral hazard를 만들 수 있다."
+      }
+    ],
+    "children": [
+      "private-capital-mobilization"
+    ],
+    "prerequisites": [
+      "world-bank-group",
+      "financial-system"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "risk-transfer-blindness",
+      "contingent-liability-neglect"
+    ],
+    "papers": [
+      "miga-official"
+    ]
+  },
+  {
+    "id": "mdb-financing-instruments",
+    "title": "MDB Financing Instruments",
+    "type": "framework",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "투자프로젝트금융, 정책기반금융, 성과기반금융, 보증, TA, blended finance를 비교한다.",
+    "thesis": "개발금융 상품은 돈의 출처가 아니라 문제와 위험을 어떻게 배분하는지에 따라 골라야 한다.",
+    "question": "이 문제에는 자본지출, 정책개혁, 성과지급, 위험완화, 지식지원 중 무엇이 필요한가?",
+    "sections": [
+      {
+        "heading": "Instrument map",
+        "body": "IPF, DPF, PforR, guarantee, grant, reimbursable advisory, trust fund, blended finance."
+      },
+      {
+        "heading": "Selection rule",
+        "body": "자산, 정책, 성과, 위험, 역량 중 병목을 먼저 잡는다."
+      }
+    ],
+    "children": [
+      "ida-grants-credits",
+      "policy-based-financing",
+      "private-capital-mobilization"
+    ],
+    "prerequisites": [
+      "world-bank-group",
+      "policy-instrument-taxonomy"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "instrument-name-learning",
+      "money-without-risk-map"
+    ],
+    "papers": [
+      "world-bank-financial-products"
+    ]
+  },
+  {
+    "id": "ida-grants-credits",
+    "title": "IDA Grants and Credits",
+    "type": "finance-instrument",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "저소득국 대상 양허성 크레딧과 보조금의 조건과 정책 의미.",
+    "thesis": "IDA 재원은 싸다는 사실보다 어떤 국가에 어떤 debt space를 남기는지가 중요하다.",
+    "question": "grant와 credit의 선택이 부채, 인센티브, 사업 지속가능성을 어떻게 바꾸는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "allocation, maturity, grace period, grant element, performance, debt distress."
+      },
+      {
+        "heading": "Policy link",
+        "body": "사회보호, 인프라, 보건, 교육, 기후 적응처럼 공공재 성격이 큰 사업과 자주 연결된다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "ibrd-ida",
+      "sovereign-debt-sustainability"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "cheap-money-fallacy",
+      "grant-dependence-neglect"
+    ],
+    "papers": [
+      "ida-official"
+    ]
+  },
+  {
+    "id": "policy-based-financing",
+    "title": "Policy-Based Financing / DPF",
+    "type": "finance-instrument",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "정부의 정책·제도 개혁을 조건으로 재정을 지원하는 개발금융 방식.",
+    "thesis": "정책기반금융은 프로젝트 자산을 사는 돈이 아니라 개혁행렬과 재정공간을 연결하는 수단이다.",
+    "question": "어떤 prior action이 어떤 제도변화와 성과로 이어진다고 보는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "prior actions, triggers, macro framework, fiscal need, results indicators."
+      },
+      {
+        "heading": "Caveat",
+        "body": "개혁 이행과 실제 성과 사이에는 긴 인과사슬이 있다."
+      }
+    ],
+    "children": [
+      "results-framework",
+      "result-indicators"
+    ],
+    "prerequisites": [
+      "mdb-financing-instruments",
+      "public-finance"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "prior-action-as-outcome",
+      "macro-framework-neglect"
+    ],
+    "papers": [
+      "world-bank-financial-products"
+    ]
+  },
+  {
+    "id": "project-cycle",
+    "title": "World Bank Project Cycle",
+    "type": "framework",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "국가전략, 식별, 준비, 심사, 승인, 이행, 완료, 평가로 이어지는 사업 생애주기.",
+    "thesis": "개발금융의 정보는 한 번에 나오지 않는다; 프로젝트 사이클의 어느 단계 문서인지 알아야 해석이 맞다.",
+    "question": "이 문서는 concept, approval, implementation, completion, validation 중 어느 단계의 증거인가?",
+    "sections": [
+      {
+        "heading": "Cycle",
+        "body": "CPF → identification → preparation → appraisal → Board approval → implementation → completion → IEG validation."
+      },
+      {
+        "heading": "Reader task",
+        "body": "commitment amount, disbursement, outputs, outcome, restructuring, risk rating을 분리한다."
+      }
+    ],
+    "children": [
+      "country-partnership-framework",
+      "results-framework",
+      "procurement-fiduciary",
+      "ieg-evaluation"
+    ],
+    "prerequisites": [
+      "world-bank-group"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "commitment-as-spending",
+      "approval-as-impact"
+    ],
+    "papers": [
+      "world-bank-projects-ops-resource"
+    ]
+  },
+  {
+    "id": "country-partnership-framework",
+    "title": "Country Partnership Framework",
+    "type": "framework",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WBG의 국가별 중기 전략과 우선순위 설정 노드.",
+    "thesis": "프로젝트는 고립된 아이디어가 아니라 국가전략과 포트폴리오 제약 안에서 나온다.",
+    "question": "이 국가의 binding constraints와 WBG 비교우위는 무엇인가?",
+    "sections": [
+      {
+        "heading": "Inputs",
+        "body": "Systematic Country Diagnostic, government strategy, portfolio performance, stakeholder consultation."
+      },
+      {
+        "heading": "Outputs",
+        "body": "focus areas, objectives, indicators, lending pipeline, risk."
+      }
+    ],
+    "children": [
+      "project-cycle",
+      "results-framework"
+    ],
+    "prerequisites": [
+      "development-finance-data-stack"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "project-without-country-strategy",
+      "donor-template-bias"
+    ],
+    "papers": [
+      "world-bank-projects-ops-resource"
+    ]
+  },
+  {
+    "id": "results-framework",
+    "title": "Results Framework",
+    "type": "framework",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "개발사업의 PDO, intermediate indicator, target, data source, frequency를 구조화한다.",
+    "thesis": "Results framework는 성과관리 표가 아니라 사업의 theory of change가 숫자로 드러난 계약이다.",
+    "question": "PDO 지표가 실제 development outcome을 잡는가, 아니면 output만 세고 있는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "PDO, intermediate results, baseline, end target, data source, frequency, responsibility."
+      },
+      {
+        "heading": "Matrix logic",
+        "body": "activity-output-outcome-impact 계층을 유지한다."
+      }
+    ],
+    "children": [
+      "wbg-scorecard",
+      "result-indicators",
+      "ieg-evaluation"
+    ],
+    "prerequisites": [
+      "logic-model",
+      "project-cycle"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "output-as-outcome",
+      "indicator-without-data-source"
+    ],
+    "papers": [
+      "world-bank-scorecard-2024",
+      "ieg-evaluations"
+    ]
+  },
+  {
+    "id": "wbg-scorecard",
+    "title": "World Bank Group Scorecard",
+    "type": "metric-system",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WBG 전체의 성과와 미션을 통합 지표로 추적하는 결과관리 프레임.",
+    "thesis": "Scorecard는 포트폴리오 성과를 비교 가능하게 만들지만, 사업별 인과효과를 자동으로 증명하지는 않는다.",
+    "question": "이 scorecard 지표가 portfolio output, client context, vision indicator 중 무엇인가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "WBG-level 결과를 보되, 프로젝트 단위 attribution과는 구분한다."
+      },
+      {
+        "heading": "Caveat",
+        "body": "disaggregation, methodology, denominator를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "results-framework"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "portfolio-metric-as-impact-evidence",
+      "disaggregation-neglect"
+    ],
+    "papers": [
+      "world-bank-scorecard-2024"
+    ]
+  },
+  {
+    "id": "ieg-evaluation",
+    "title": "Independent Evaluation Group",
+    "type": "evaluation-layer",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WBG 사업과 전략의 개발효과성을 독립적으로 평가하는 evidence layer.",
+    "thesis": "IEG는 사업의 내부 성과보고를 검증하고, 포트폴리오 학습으로 바꾸는 외부 평가층이다.",
+    "question": "평가는 self-rating인가, IEG validation인가, thematic evaluation인가?",
+    "sections": [
+      {
+        "heading": "Evidence types",
+        "body": "ICR Review, Project Performance Assessment Report, thematic evaluation, country program evaluation."
+      },
+      {
+        "heading": "Use",
+        "body": "성과 주장과 교훈을 분리해서 읽는다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "project-cycle",
+      "program-evaluation"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "self-evaluation-only",
+      "lesson-without-evidence"
+    ],
+    "papers": [
+      "ieg-evaluations"
+    ]
+  },
+  {
+    "id": "development-finance-data-stack",
+    "title": "Development Finance Data Stack",
+    "type": "data-layer",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WDI, Projects & Operations, Finances One, IATI, PIP, Enterprise Surveys, IEG 데이터를 결합하는 지도.",
+    "thesis": "개발금융을 보려면 국가 맥락, 프로젝트, 재무, 성과, 평가 데이터를 분리해 쌓아야 한다.",
+    "question": "지금 필요한 정보는 macro context, project pipeline, commitment/disbursement, outcome, evaluation 중 무엇인가?",
+    "sections": [
+      {
+        "heading": "Stack",
+        "body": "Country indicators → project database → financing table → results framework → IEG evaluation."
+      },
+      {
+        "heading": "Caveat",
+        "body": "같은 단어라도 commitment, approved, disbursed, mobilized, benefited는 서로 다른 수치다."
+      }
+    ],
+    "children": [
+      "wdi-databank",
+      "world-bank-projects-operations",
+      "wbg-finances-one",
+      "oda-iati",
+      "pip-poverty-platform",
+      "enterprise-surveys"
+    ],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "data-portal-confusion",
+      "commitment-disbursement-confusion"
+    ],
+    "papers": [
+      "world-bank-wdi",
+      "world-bank-projects-ops-resource",
+      "wbg-finances-one-resource"
+    ]
+  },
+  {
+    "id": "wdi-databank",
+    "title": "World Development Indicators / DataBank",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "World Bank의 주요 개발지표와 시계열 데이터 접근 노드.",
+    "thesis": "WDI는 국가 맥락을 잡는 출발점이지 프로젝트 성과의 직접 증거가 아니다.",
+    "question": "국가·기간·지표 정의가 비교 가능한가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "poverty, growth, education, health, infrastructure, debt, trade indicators."
+      },
+      {
+        "heading": "Caveat",
+        "body": "국가통계 품질, 결측, 기준연도, PPP, 인구가중 여부를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "context-data-as-project-impact",
+      "metadata-neglect"
+    ],
+    "papers": [
+      "world-bank-wdi"
+    ]
+  },
+  {
+    "id": "world-bank-projects-operations",
+    "title": "World Bank Projects & Operations",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "World Bank lending projects의 국가, 섹터, 금액, 문서, 상태를 탐색하는 데이터 소스.",
+    "thesis": "Projects & Operations는 project pipeline을 읽게 해주지만, outcome 해석은 results framework와 evaluation을 붙여야 한다.",
+    "question": "이 프로젝트는 어느 단계이며 commitment, product line, sector, theme, documents는 무엇인가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "project id, country, sector, theme, commitment, financing, documents."
+      },
+      {
+        "heading": "Caveat",
+        "body": "통합분석에서 project overlap, cofinancing, restructuring, cancellation을 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "project-cycle"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "project-count-as-development-scale",
+      "document-stage-confusion"
+    ],
+    "papers": [
+      "world-bank-projects-ops-resource"
+    ]
+  },
+  {
+    "id": "wbg-finances-one",
+    "title": "WBG Finances One",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "WBG public financial data, IBRD/IDA lending, IFC investments, MIGA guarantees 등을 보는 포털.",
+    "thesis": "재무 포털은 개발효과보다 금융 흐름과 상품 구조를 읽는 도구다.",
+    "question": "이 수치는 lending, investment, guarantee, budget, procurement, trust fund 중 무엇인가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "IBRD/IDA lending, IFC investment, MIGA guarantees, procurement, budget, climate-related disclosures."
+      },
+      {
+        "heading": "Caveat",
+        "body": "approval, commitment, disbursement, exposure, guarantee volume을 구분한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "development-finance-data-stack"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "financial-volume-as-impact",
+      "product-line-confusion"
+    ],
+    "papers": [
+      "wbg-finances-one-resource"
+    ]
+  },
+  {
+    "id": "pip-poverty-platform",
+    "title": "Poverty and Inequality Platform",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "World Bank 공식 빈곤·불평등 추정에 쓰이는 microdata 기반 계산 플랫폼.",
+    "thesis": "빈곤 지표는 선 하나가 아니라 microdata, welfare aggregate, poverty line, PPP 선택의 결과다.",
+    "question": "어떤 poverty line, welfare concept, survey year를 쓰고 있는가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "poverty rate, poverty gap, percentile, distributional estimates."
+      },
+      {
+        "heading": "Caveat",
+        "body": "survey comparability, PPP revision, consumption/income differences."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "distributional-economics"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "poverty-line-without-method",
+      "survey-year-neglect"
+    ],
+    "papers": [
+      "world-bank-pip"
+    ]
+  },
+  {
+    "id": "enterprise-surveys",
+    "title": "World Bank Enterprise Surveys",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "개발도상국 기업환경과 firm-level microdata를 제공하는 데이터 소스.",
+    "thesis": "기업환경은 국가 평균 지표보다 firm-level 제약과 이질성으로 읽어야 한다.",
+    "question": "기업이 겪는 제약은 금융, 전력, 규제, 부패, 노동숙련 중 무엇인가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "firm size, sector, ownership, finance constraints, regulation, productivity."
+      },
+      {
+        "heading": "Caveat",
+        "body": "perception variable과 objective measure를 분리한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "market-structure",
+      "financial-system"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "perception-as-objective-fact",
+      "sampling-frame-neglect"
+    ],
+    "papers": [
+      "world-bank-enterprise-surveys"
+    ]
+  },
+  {
+    "id": "oda-iati",
+    "title": "ODA / IATI Transparency Data",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "원조·개발협력 활동을 donor, recipient, sector, activity 단위로 추적하는 데이터 레이어.",
+    "thesis": "ODA 데이터는 재원 흐름을 보여주지만, 사업효과를 자동으로 보여주지는 않는다.",
+    "question": "이 수치는 commitment, disbursement, expenditure, activity budget 중 무엇인가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "donor coordination, aid flows, sector allocation, activity search."
+      },
+      {
+        "heading": "Caveat",
+        "body": "reporting standard, coverage, timeliness, transaction type을 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "development-finance-data-stack"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "aid-volume-as-effectiveness",
+      "transaction-type-confusion"
+    ],
+    "papers": [
+      "iati-standard"
+    ]
+  },
+  {
+    "id": "private-capital-mobilization",
+    "title": "Private Capital Mobilization",
+    "type": "finance-instrument",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "공공개발금융이 민간자본을 동원하는 방식과 additionality 검증.",
+    "thesis": "민간자본 동원은 금액이 크다는 것보다 공공개입이 없었다면 일어나지 않았을 투자인지가 핵심이다.",
+    "question": "mobilized capital은 진짜 추가적인가, 아니면 기존 투자를 라벨링한 것인가?",
+    "sections": [
+      {
+        "heading": "Channels",
+        "body": "guarantees, blended finance, syndication, securitization, risk-sharing, PPP."
+      },
+      {
+        "heading": "Evidence",
+        "body": "counterfactual investment, risk pricing, concessional subsidy, development outcomes를 같이 본다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "ifc-private-sector",
+      "miga-guarantees"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "additionality-overclaim",
+      "leverage-ratio-fetish"
+    ],
+    "papers": [
+      "ifc-annual-report",
+      "miga-official"
+    ]
+  },
+  {
+    "id": "sovereign-debt-sustainability",
+    "title": "Sovereign Debt Sustainability",
+    "type": "constraint",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "공공부채, 외채, 이자부담, 성장률, 환율, 만기구조, contingent liabilities를 보는 제약 노드.",
+    "thesis": "개발금융은 좋은 사업이어도 부채동학을 악화시키면 장기 후생을 깎을 수 있다.",
+    "question": "신규 차입이 성장, 이자율, 환율, 기본재정수지 경로에서 감당 가능한가?",
+    "formula": "Debt ratio dynamics ≈ (r - g) / (1+g) × debt_ratio - primary_balance + valuation effects",
+    "sections": [
+      {
+        "heading": "Inputs",
+        "body": "debt stock, interest, growth, primary balance, exchange-rate exposure, maturity, guarantees."
+      },
+      {
+        "heading": "Policy link",
+        "body": "IDA grant allocation, DPF, fiscal adjustment, debt restructuring과 연결된다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "public-finance",
+      "open-economy-macro"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "growth-will-pay-fallacy",
+      "contingent-liability-neglect"
+    ],
+    "papers": [
+      "imf-world-bank-dsa"
+    ]
+  },
+  {
+    "id": "climate-finance",
+    "title": "Climate Finance",
+    "type": "finance-instrument",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "기후완화, 적응, 회복력, 전환투자를 위한 개발금융 구조.",
+    "thesis": "기후금융은 label이 아니라 mitigation/adaptation taxonomy, additionality, MRV, distributional impact의 결합이다.",
+    "question": "이 재원은 감축, 적응, 손실·피해, 전환, resilience 중 무엇을 산출하는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "climate co-benefit, MRV, adaptation/resilience metric, private mobilization, concessionality."
+      },
+      {
+        "heading": "Caveat",
+        "body": "green label과 실제 emissions/resilience outcome을 분리한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "climate-policy",
+      "mdb-financing-instruments"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "greenwashing-risk",
+      "climate-tag-without-mrv"
+    ],
+    "papers": [
+      "world-bank-climate-finance"
+    ]
+  },
+  {
+    "id": "procurement-fiduciary",
+    "title": "Procurement and Fiduciary Risk",
+    "type": "implementation-layer",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "조달, 재무관리, 부패위험, 집행지연을 성과와 연결하는 implementation layer.",
+    "thesis": "개발사업의 실패는 식별가정이 아니라 조달과 재무관리에서 발생할 때가 많다.",
+    "question": "돈이 제때, 적법하게, 목적에 맞게 지출되고 있는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "procurement plan, disbursement, audit, financial management, grievance, corruption risk."
+      },
+      {
+        "heading": "Policy link",
+        "body": "사업 설계 단계에서 집행역량과 시장상황을 반영한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "project-cycle"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "implementation-black-box",
+      "procurement-delay-neglect"
+    ],
+    "papers": [
+      "world-bank-procurement"
+    ]
+  },
+  {
+    "id": "fiduciary-safeguards-esf",
+    "title": "Environmental, Social, Fiduciary Safeguards",
+    "type": "implementation-layer",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "환경사회 프레임워크, 재정관리, 피해보상, 이해관계자 참여를 다루는 노드.",
+    "thesis": "Safeguard는 부속 절차가 아니라 개발효과와 정치적 지속가능성을 좌우하는 설계 제약이다.",
+    "question": "사업이 누구에게 어떤 환경·사회 리스크를 전가하는가?",
+    "sections": [
+      {
+        "heading": "Fields",
+        "body": "environmental/social risk, resettlement, indigenous peoples, stakeholder engagement, grievance redress."
+      },
+      {
+        "heading": "Caveat",
+        "body": "risk category와 mitigation plan을 결과프레임워크와 따로 떼어 읽지 않는다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "project-cycle"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "safeguard-as-compliance-only",
+      "affected-people-invisibility"
+    ],
+    "papers": [
+      "world-bank-esf"
+    ]
+  },
+  {
+    "id": "leakage",
+    "title": "Leakage",
+    "type": "failure-mode",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "훈련/평가 또는 처리 전/후 정보가 섞여 성능과 인과해석을 부풀리는 오류.",
+    "thesis": "데이터 누수는 높은 성능을 만드는 가장 위험한 가짜 신호다.",
+    "question": "모델이 실제 의사결정 시점에 알 수 없는 정보를 보고 있지 않은가?",
+    "sections": [
+      {
+        "heading": "Checks",
+        "body": "time split, group split, fold-level preprocessing, post-treatment variables."
+      },
+      {
+        "heading": "Policy risk",
+        "body": "누수된 모델은 배포 시 성능이 무너지고 targeting을 왜곡한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "black-box-policy-without-welfare",
+    "title": "Black-box Policy Without Welfare",
+    "type": "failure-mode",
+    "track": "ml-economics",
+    "status": "seed",
+    "summary": "예측 점수로 targeting은 하지만 welfare objective와 비용·공정성 제약이 없는 정책 실패.",
+    "thesis": "정책은 score maximization이 아니라 welfare under constraints다.",
+    "question": "이 ML 정책은 누구에게 어떤 비용으로 어떤 후생을 증가시키는가?",
+    "sections": [
+      {
+        "heading": "Checks",
+        "body": "benefit, cost, capacity, fairness, take-up, spillover, uncertainty."
+      },
+      {
+        "heading": "Remedy",
+        "body": "CATE, policy value, regret, budget constraint를 명시한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "policy-learning"
+    ],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "imf-data",
+    "title": "IMF Data",
+    "type": "data-source",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "IMF macroeconomic and financial data portal.",
+    "thesis": "IMF 데이터는 거시·재정·대외부문 진단의 기본 source layer다.",
+    "question": "WEO, fiscal, BOP, financial statistics 중 어떤 데이터셋이 필요한가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "macro forecasts, fiscal indicators, BOP, financial stability."
+      },
+      {
+        "heading": "Caveat",
+        "body": "projection과 actual series를 분리한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "projection-as-data",
+      "dataset-mixing"
+    ],
+    "papers": [
+      "imf-data-portal",
+      "imf-weo"
+    ]
+  },
+  {
+    "id": "oecd-data",
+    "title": "OECD Data",
+    "type": "data-source",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "OECD indicators, datasets, dashboards, policy tools.",
+    "thesis": "OECD 데이터는 비교가능한 선진국·회원국 지표와 정책도구를 제공하지만 정의 차이를 항상 확인해야 한다.",
+    "question": "어떤 OECD indicator definition을 쓰고 있는가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "policy-area indicators, data explorer, dashboards."
+      },
+      {
+        "heading": "Caveat",
+        "body": "회원국/비회원국 coverage와 statistical definition을 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "economic-data-sources"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "indicator-definition-neglect",
+      "country-coverage-neglect"
+    ],
+    "papers": [
+      "oecd-data-explorer"
+    ]
+  },
+  {
+    "id": "kdi-kdevelopedia",
+    "title": "K-Developedia / KDI resources",
+    "type": "data-source",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "한국 개발경험과 정책사례 데이터베이스를 개발정책 학습 자료로 연결한다.",
+    "thesis": "한국 개발경험은 모범답안이 아니라 조건부 사례다; 맥락과 제약을 함께 읽어야 한다.",
+    "question": "이 사례의 제도·정치·거시 조건이 현재 대상국과 어떻게 다른가?",
+    "sections": [
+      {
+        "heading": "Use",
+        "body": "Korea development experience, sector policy cases, historical documents."
+      },
+      {
+        "heading": "Caveat",
+        "body": "policy transfer는 context matching 없이 위험하다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [
+      "development-finance-data-stack"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "korea-model-copying",
+      "context-neglect"
+    ],
+    "papers": [
+      "kdi-kdevelopedia"
+    ]
+  },
+  {
+    "id": "additionality-overclaim",
+    "title": "Additionality Overclaim",
+    "type": "failure-mode",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "공공개입 없이도 일어났을 투자를 개발금융 성과로 포장하는 실패.",
+    "thesis": "공공개입 없이도 일어났을 투자를 개발금융 성과로 포장하는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "commitment-disbursement-confusion",
+    "title": "Commitment vs Disbursement Confusion",
+    "type": "failure-mode",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "승인액, 약정액, 실제 집행액을 혼동하는 실패.",
+    "thesis": "승인액, 약정액, 실제 집행액을 혼동하는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "greenwashing-risk",
+    "title": "Greenwashing Risk",
+    "type": "failure-mode",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "기후 라벨이 실제 감축·적응 성과를 대체하는 실패.",
+    "thesis": "기후 라벨이 실제 감축·적응 성과를 대체하는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "contingent-liability-neglect",
+    "title": "Contingent Liability Neglect",
+    "type": "failure-mode",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "보증과 PPP의 잠재부채를 재정위험으로 보지 않는 실패.",
+    "thesis": "보증과 PPP의 잠재부채를 재정위험으로 보지 않는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "goodhart-law",
+    "title": "Goodhart’s Law",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "지표가 목표가 되면서 지표 자체가 왜곡되는 실패.",
+    "thesis": "지표가 목표가 되면서 지표 자체가 왜곡되는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "indicator-shopping",
+    "title": "Indicator Shopping",
+    "type": "failure-mode",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "원하는 결론에 맞는 지표만 고르는 실패.",
+    "thesis": "원하는 결론에 맞는 지표만 고르는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "unit-confusion",
+    "title": "Unit Confusion",
+    "type": "failure-mode",
+    "track": "economic-general",
+    "status": "seed",
+    "summary": "명목/실질, 수준/증가율, 금액/비율 단위를 혼동하는 실패.",
+    "thesis": "명목/실질, 수준/증가율, 금액/비율 단위를 혼동하는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "topic-dump-without-route",
+    "title": "Topic Dump Without Route",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "목차만 많고 학습 경로가 없는 실패.",
+    "thesis": "목차만 많고 학습 경로가 없는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "source-list-without-question",
+    "title": "Source List Without Question",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "데이터 링크만 모으고 질문이 없는 실패.",
+    "thesis": "데이터 링크만 모으고 질문이 없는 실패.",
+    "question": "이 실패모드가 지금 해석을 왜곡하고 있는가?",
+    "sections": [
+      {
+        "heading": "Check",
+        "body": "정의, 단위, counterfactual, implementation evidence를 확인한다."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "development-finance-instrument-choice",
+    "title": "Development Finance Instrument Choice Workbench",
+    "type": "simulator",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "Country risk, concessionality, private revenue, climate externality, and implementation capacity를 조합해 개발금융 수단을 고르는 toy console.",
+    "thesis": "개발금융 수단 선택은 싼 돈 찾기가 아니라 위험, 추가성, 부채지속가능성, 성과측정의 동시 최적화 문제다.",
+    "question": "이 문제에는 IDA/IBRD, DPF, IFC, MIGA, grant, TA 중 어떤 조합이 맞는가?",
+    "formula": "instrument = f(debt risk, revenue potential, public-good externality, capacity, climate MRV)",
+    "sections": [
+      {
+        "heading": "Inputs",
+        "body": "debt risk, private revenue potential, public-good externality, implementation capacity, climate MRV strength."
+      },
+      {
+        "heading": "Outputs",
+        "body": "instrument mix, risk warnings, data sources to inspect before making a recommendation."
+      }
+    ],
+    "children": [
+      "mdb-financing-instruments",
+      "ibrd-ida",
+      "ifc-private-sector",
+      "miga-guarantees",
+      "policy-based-financing"
+    ],
+    "prerequisites": [
+      "world-bank-group",
+      "sovereign-debt-sustainability",
+      "project-cycle"
+    ],
+    "assumptions": [],
+    "failureModes": [
+      "cheap-money-fallacy",
+      "commitment-disbursement-confusion",
+      "additionality-overclaim",
+      "greenwashing-risk"
+    ],
+    "papers": [
+      "world-bank-financial-products",
+      "world-bank-projects-ops-resource",
+      "wbg-finances-one-resource"
+    ]
+  },
+  {
+    "id": "transaction-type-confusion",
+    "title": "Transaction Type Confusion",
+    "type": "failure-mode",
+    "track": "development-finance",
+    "status": "seed",
+    "summary": "Aid and finance data become misleading when commitments, disbursements, repayments, guarantees, and mobilization are treated as the same object.",
+    "thesis": "Development finance data must be read by transaction type before any comparison.",
+    "question": "Which financial event is being counted?",
+    "sections": [
+      {
+        "heading": "Detection",
+        "body": "Check definitions, metadata, and counterfactual before using this claim."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  },
+  {
+    "id": "korea-model-copying",
+    "title": "Korea Model Copying",
+    "type": "failure-mode",
+    "track": "economic-policy",
+    "status": "seed",
+    "summary": "Korean development cases become bad policy advice when copied without institutional, geopolitical, fiscal, and administrative context.",
+    "thesis": "A case is not a model until transfer conditions are specified.",
+    "question": "Which conditions made the Korean case work, and are they present here?",
+    "sections": [
+      {
+        "heading": "Detection",
+        "body": "Check definitions, metadata, and counterfactual before using this claim."
+      }
+    ],
+    "children": [],
+    "prerequisites": [],
+    "assumptions": [],
+    "failureModes": [],
+    "papers": []
+  }
+]

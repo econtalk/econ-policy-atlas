@@ -1,0 +1,734 @@
+[
+  {
+    "id": "rosenbaum-rubin-1983",
+    "title": "The Central Role of the Propensity Score in Observational Studies for Causal Effects",
+    "authors": "Rosenbaum & Rubin",
+    "year": 1983,
+    "venue": "Biometrika",
+    "type": "paper",
+    "track": "causal-inference",
+    "topics": [
+      "propensity-score",
+      "unconfoundedness",
+      "matching-weighting"
+    ],
+    "summary": "Propensity scores reduce covariate adjustment to a scalar balancing score under strongly ignorable treatment assignment.",
+    "why_it_matters": "This is the gateway paper for matching, weighting, overlap diagnostics, and modern nuisance-function thinking.",
+    "url": "https://scholar.google.com/scholar?q=The+Central+Role+of+the+Propensity+Score+in+Observational+Studies+for+Causal+Effects"
+  },
+  {
+    "id": "angrist-imbens-rubin-1996",
+    "title": "Identification of Causal Effects Using Instrumental Variables",
+    "authors": "Angrist, Imbens & Rubin",
+    "year": 1996,
+    "venue": "Journal of the American Statistical Association",
+    "type": "paper",
+    "track": "causal-inference",
+    "topics": [
+      "iv-late",
+      "compliance-types",
+      "monotonicity",
+      "exclusion-restriction"
+    ],
+    "summary": "Defines the local average treatment effect interpretation of IV under assumptions such as independence, exclusion, and monotonicity.",
+    "why_it_matters": "It prevents the common mistake of interpreting every IV estimate as a population-wide ATE.",
+    "url": "https://scholar.google.com/scholar?q=Identification+of+Causal+Effects+Using+Instrumental+Variables+Angrist+Imbens+Rubin+1996"
+  },
+  {
+    "id": "card-krueger-1994",
+    "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania",
+    "authors": "Card & Krueger",
+    "year": 1994,
+    "venue": "American Economic Review",
+    "type": "paper",
+    "track": "causal-inference",
+    "topics": [
+      "difference-in-differences",
+      "policy-evaluation",
+      "parallel-trends"
+    ],
+    "summary": "A canonical policy-evaluation application using a comparison group design around a minimum-wage change.",
+    "why_it_matters": "Useful for teaching what DiD buys you and what it does not buy you.",
+    "url": "https://scholar.google.com/scholar?q=Card+Krueger+1994+minimum+wages+employment+New+Jersey+Pennsylvania"
+  },
+  {
+    "id": "abadie-diamond-hainmueller-2010",
+    "title": "Synthetic Control Methods for Comparative Case Studies",
+    "authors": "Abadie, Diamond & Hainmueller",
+    "year": 2010,
+    "venue": "Journal of the American Statistical Association",
+    "type": "paper",
+    "track": "causal-inference",
+    "topics": [
+      "synthetic-control",
+      "comparative-case-study",
+      "panel-data"
+    ],
+    "summary": "Builds a weighted donor pool to approximate the treated unit's pre-treatment trajectory.",
+    "why_it_matters": "It gives a design-first alternative when there is one treated aggregate unit and many possible controls.",
+    "url": "https://scholar.google.com/scholar?q=Synthetic+Control+Methods+for+Comparative+Case+Studies+Abadie+Diamond+Hainmueller+2010"
+  },
+  {
+    "id": "chernozhukov-et-al-2018",
+    "title": "Double/Debiased Machine Learning for Treatment and Structural Parameters",
+    "authors": "Chernozhukov et al.",
+    "year": 2018,
+    "venue": "The Econometrics Journal",
+    "type": "paper",
+    "track": "ml-economics",
+    "topics": [
+      "double-machine-learning",
+      "orthogonal-score",
+      "cross-fitting",
+      "nuisance-functions"
+    ],
+    "summary": "Uses Neyman-orthogonal scores and sample splitting to estimate low-dimensional causal parameters with high-dimensional or flexible nuisance models.",
+    "why_it_matters": "This is the central architecture for bringing ML into causal parameter estimation without treating prediction as the estimand.",
+    "url": "https://scholar.google.com/scholar?q=Double+Debiased+Machine+Learning+for+Treatment+and+Structural+Parameters"
+  },
+  {
+    "id": "mullainathan-spiess-2017",
+    "title": "Machine Learning: An Applied Econometric Approach",
+    "authors": "Mullainathan & Spiess",
+    "year": 2017,
+    "venue": "Journal of Economic Perspectives",
+    "type": "paper",
+    "track": "ml-economics",
+    "topics": [
+      "prediction-vs-causation",
+      "regularization-bias",
+      "applied-econometrics"
+    ],
+    "summary": "Positions machine learning as an econometric tool, especially for prediction and flexible function approximation.",
+    "why_it_matters": "Good opening paper for separating prediction tasks from causal identification tasks.",
+    "url": "https://scholar.google.com/scholar?q=Machine+Learning+An+Applied+Econometric+Approach+Mullainathan+Spiess"
+  },
+  {
+    "id": "athey-imbens-2019",
+    "title": "Machine Learning Methods That Economists Should Know About",
+    "authors": "Athey & Imbens",
+    "year": 2019,
+    "venue": "Annual Review of Economics",
+    "type": "paper",
+    "track": "ml-economics",
+    "topics": [
+      "ml-economics",
+      "causal-forest",
+      "prediction-vs-causation"
+    ],
+    "summary": "Surveys machine learning methods relevant to econometricians and empirical economists.",
+    "why_it_matters": "Good bridge between traditional empirical economics and modern ML workflows.",
+    "url": "https://scholar.google.com/scholar?q=Machine+Learning+Methods+That+Economists+Should+Know+About+Athey+Imbens"
+  },
+  {
+    "id": "wager-athey-2018",
+    "title": "Estimation and Inference of Heterogeneous Treatment Effects using Random Forests",
+    "authors": "Wager & Athey",
+    "year": 2018,
+    "venue": "Journal of the American Statistical Association",
+    "type": "paper",
+    "track": "ml-economics",
+    "topics": [
+      "causal-forest",
+      "heterogeneous-treatment-effects",
+      "honesty"
+    ],
+    "summary": "Develops forest-based estimation and inference for heterogeneous treatment effects.",
+    "why_it_matters": "This anchors the CATE / policy-targeting side of the ML-in-economics track.",
+    "url": "https://scholar.google.com/scholar?q=Estimation+and+Inference+of+Heterogeneous+Treatment+Effects+using+Random+Forests+Wager+Athey"
+  },
+  {
+    "id": "world-bank-wdi",
+    "title": "World Development Indicators",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank DataBank",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "wdi-databank",
+      "economic-data-sources"
+    ],
+    "summary": "Primary World Bank collection of development indicators from officially recognized international sources.",
+    "why_it_matters": "국가 맥락과 개발지표의 기본 source layer다.",
+    "url": "https://databank.worldbank.org/source/world-development-indicators"
+  },
+  {
+    "id": "world-bank-projects-ops-resource",
+    "title": "World Bank Projects & Operations",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank Projects & Operations",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "world-bank-projects-operations",
+      "project-cycle"
+    ],
+    "summary": "Project-level access to lending operations and disclosed documents.",
+    "why_it_matters": "개발금융 프로젝트를 country, sector, product line, commitment, documents로 추적하는 핵심 포털이다.",
+    "url": "https://projects.worldbank.org/en/projects-operations/projects-home"
+  },
+  {
+    "id": "wbg-finances-one-resource",
+    "title": "WBG Finances One",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "World Bank Group Finances",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "wbg-finances-one",
+      "mdb-financing-instruments"
+    ],
+    "summary": "Public financial data on lending, IFC investments, MIGA guarantees, procurement and budgets.",
+    "why_it_matters": "승인액, 투자, 보증, 조달 등 금융 흐름을 성과지표와 분리해 읽게 해준다.",
+    "url": "https://financesone.worldbank.org/"
+  },
+  {
+    "id": "world-bank-scorecard-2024",
+    "title": "World Bank Group Scorecard FY24",
+    "authors": "World Bank Group",
+    "year": 2024,
+    "venue": "World Bank Group Scorecard",
+    "type": "report",
+    "track": "development-finance",
+    "topics": [
+      "wbg-scorecard",
+      "results-framework",
+      "result-indicators"
+    ],
+    "summary": "Corporate scorecard framework for WBG vision, client context, and WBG results indicators.",
+    "why_it_matters": "성과관리와 포트폴리오 지표를 프로젝트 impact claim과 구분하는 기준점이다.",
+    "url": "https://scorecard.worldbank.org/en/home"
+  },
+  {
+    "id": "world-bank-pip",
+    "title": "Poverty and Inequality Platform",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank PIP",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "pip-poverty-platform",
+      "distributional-economics"
+    ],
+    "summary": "Platform for computations on microdata used in official World Bank poverty and inequality estimates.",
+    "why_it_matters": "빈곤율과 불평등 지표를 line, welfare concept, survey year 기준으로 읽게 한다.",
+    "url": "https://pip.worldbank.org/"
+  },
+  {
+    "id": "world-bank-enterprise-surveys",
+    "title": "World Bank Enterprise Surveys",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "Enterprise Surveys",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "enterprise-surveys",
+      "financial-system",
+      "market-structure"
+    ],
+    "summary": "Firm-level and indicator data on business environment in emerging markets and developing economies.",
+    "why_it_matters": "개발금융의 민간부문 제약과 firm-level 이질성을 읽는 기본 microdata source다.",
+    "url": "https://www.enterprisesurveys.org/en/data"
+  },
+  {
+    "id": "ieg-evaluations",
+    "title": "Independent Evaluation Group Evaluations",
+    "authors": "Independent Evaluation Group",
+    "year": 2026,
+    "venue": "World Bank Group IEG",
+    "type": "evaluation-source",
+    "track": "development-finance",
+    "topics": [
+      "ieg-evaluation",
+      "program-evaluation"
+    ],
+    "summary": "Independent evaluations and validations of World Bank Group development effectiveness.",
+    "why_it_matters": "성과보고와 독립평가를 분리하는 evidence layer다.",
+    "url": "https://ieg.worldbankgroup.org/"
+  },
+  {
+    "id": "world-bank-group-basics",
+    "title": "World Bank Group Basics",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "World Bank Group",
+    "type": "institution-source",
+    "track": "development-finance",
+    "topics": [
+      "world-bank-group"
+    ],
+    "summary": "Overview of WBG institutions and membership structure.",
+    "why_it_matters": "IBRD/IDA/IFC/MIGA/ICSID를 하나의 actor로 뭉개지 않게 해준다.",
+    "url": "https://www.worldbank.org/en/about/leadership/members"
+  },
+  {
+    "id": "world-bank-financial-products",
+    "title": "World Bank Financial Products Overview",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "World Bank Group Finances",
+    "type": "institution-source",
+    "track": "development-finance",
+    "topics": [
+      "mdb-financing-instruments",
+      "ibrd-ida"
+    ],
+    "summary": "Overview of IBRD/IDA products and terms.",
+    "why_it_matters": "loan, credit, grant, guarantee, DPF 같은 상품을 제도적으로 구분하게 한다.",
+    "url": "https://financesone.worldbank.org/"
+  },
+  {
+    "id": "ifc-annual-report",
+    "title": "IFC Annual Report",
+    "authors": "International Finance Corporation",
+    "year": 2025,
+    "venue": "IFC",
+    "type": "report",
+    "track": "development-finance",
+    "topics": [
+      "ifc-private-sector",
+      "private-capital-mobilization"
+    ],
+    "summary": "Annual report and portfolio results for IFC.",
+    "why_it_matters": "민간부문 개발금융의 투자와 결과 지표를 읽는 기준점이다.",
+    "url": "https://www.ifc.org/"
+  },
+  {
+    "id": "miga-official",
+    "title": "MIGA Official Site",
+    "authors": "Multilateral Investment Guarantee Agency",
+    "year": 2026,
+    "venue": "MIGA",
+    "type": "institution-source",
+    "track": "development-finance",
+    "topics": [
+      "miga-guarantees"
+    ],
+    "summary": "Official information on guarantees and political risk insurance.",
+    "why_it_matters": "보증이 개발금융에서 어떤 위험을 줄이는지 구분하게 한다.",
+    "url": "https://www.miga.org/"
+  },
+  {
+    "id": "ida-official",
+    "title": "International Development Association",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "IDA",
+    "type": "institution-source",
+    "track": "development-finance",
+    "topics": [
+      "ida-grants-credits"
+    ],
+    "summary": "IDA financing terms and country support information.",
+    "why_it_matters": "양허성 재원의 조건과 국가별 debt space를 연결하게 한다.",
+    "url": "https://ida.worldbank.org/"
+  },
+  {
+    "id": "imf-world-bank-dsa",
+    "title": "Debt Sustainability Analysis Framework",
+    "authors": "IMF and World Bank",
+    "year": 2026,
+    "venue": "IMF / World Bank",
+    "type": "framework",
+    "track": "development-finance",
+    "topics": [
+      "sovereign-debt-sustainability"
+    ],
+    "summary": "Debt sustainability frameworks used for public and external debt analysis.",
+    "why_it_matters": "개발금융의 차입 판단을 macro-fiscal constraint와 연결한다.",
+    "url": "https://www.imf.org/en/Publications/DSA"
+  },
+  {
+    "id": "world-bank-climate-finance",
+    "title": "World Bank Group Climate Finance",
+    "authors": "World Bank Group",
+    "year": 2026,
+    "venue": "World Bank Group",
+    "type": "report",
+    "track": "development-finance",
+    "topics": [
+      "climate-finance",
+      "climate-policy"
+    ],
+    "summary": "Climate finance reporting and disclosures across WBG institutions.",
+    "why_it_matters": "climate label과 actual mitigation/adaptation results를 분리해 읽게 한다.",
+    "url": "https://www.worldbank.org/en/topic/climatefinance"
+  },
+  {
+    "id": "world-bank-procurement",
+    "title": "World Bank Procurement Framework",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank",
+    "type": "framework",
+    "track": "development-finance",
+    "topics": [
+      "procurement-fiduciary"
+    ],
+    "summary": "Procurement rules, standards, and implementation guidance.",
+    "why_it_matters": "사업 효과를 지연시키는 조달·집행 리스크를 구조화한다.",
+    "url": "https://www.worldbank.org/en/projects-operations/products-and-services/brief/procurement-new-framework"
+  },
+  {
+    "id": "world-bank-esf",
+    "title": "Environmental and Social Framework",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank",
+    "type": "framework",
+    "track": "development-finance",
+    "topics": [
+      "fiduciary-safeguards-esf"
+    ],
+    "summary": "Environmental and social standards for World Bank investment project financing.",
+    "why_it_matters": "개발효과와 피해·보상·리스크를 같이 읽게 한다.",
+    "url": "https://www.worldbank.org/en/projects-operations/environmental-and-social-framework"
+  },
+  {
+    "id": "iati-standard",
+    "title": "IATI Standard and Datastore",
+    "authors": "International Aid Transparency Initiative",
+    "year": 2026,
+    "venue": "IATI",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "oda-iati"
+    ],
+    "summary": "Standard and data infrastructure for publishing aid and development cooperation activities.",
+    "why_it_matters": "ODA 흐름을 activity and transaction type 기준으로 읽게 한다.",
+    "url": "https://iatistandard.org/"
+  },
+  {
+    "id": "imf-data-portal",
+    "title": "IMF Data Portal",
+    "authors": "International Monetary Fund",
+    "year": 2026,
+    "venue": "IMF Data",
+    "type": "data-source",
+    "track": "economic-general",
+    "topics": [
+      "imf-data",
+      "economic-data-sources",
+      "open-economy-macro"
+    ],
+    "summary": "IMF portal for macroeconomic and financial data.",
+    "why_it_matters": "WEO, fiscal, balance-of-payments, financial data를 경제일반 지표와 연결한다.",
+    "url": "https://www.imf.org/en/data"
+  },
+  {
+    "id": "imf-weo",
+    "title": "World Economic Outlook Database",
+    "authors": "International Monetary Fund",
+    "year": 2026,
+    "venue": "IMF WEO",
+    "type": "data-source",
+    "track": "economic-general",
+    "topics": [
+      "national-accounts",
+      "inflation-labor-growth"
+    ],
+    "summary": "WEO database with national accounts, inflation, unemployment, fiscal and external indicators.",
+    "why_it_matters": "거시 전망과 국가 비교의 핵심 base layer다.",
+    "url": "https://data.imf.org/en/datasets/IMF.RES%3AWEO"
+  },
+  {
+    "id": "imf-fiscal-monitor",
+    "title": "Fiscal Monitor",
+    "authors": "International Monetary Fund",
+    "year": 2026,
+    "venue": "IMF",
+    "type": "report",
+    "track": "economic-policy",
+    "topics": [
+      "fiscal-policy",
+      "public-finance"
+    ],
+    "summary": "IMF fiscal policy and public finance analysis.",
+    "why_it_matters": "재정정책과 부채위험을 함께 읽는 기준점이다.",
+    "url": "https://www.imf.org/en/Publications/FM"
+  },
+  {
+    "id": "oecd-data-explorer",
+    "title": "OECD Data Explorer",
+    "authors": "OECD",
+    "year": 2026,
+    "venue": "OECD Data",
+    "type": "data-source",
+    "track": "economic-general",
+    "topics": [
+      "oecd-data",
+      "economic-data-sources"
+    ],
+    "summary": "OECD data explorer and indicators across policy areas.",
+    "why_it_matters": "OECD 비교지표와 정책 주제별 데이터를 묶는 source layer다.",
+    "url": "https://data-explorer.oecd.org/"
+  },
+  {
+    "id": "oecd-main-economic-indicators",
+    "title": "Main Economic Indicators",
+    "authors": "OECD",
+    "year": 2026,
+    "venue": "OECD",
+    "type": "data-source",
+    "track": "economic-general",
+    "topics": [
+      "inflation-labor-growth"
+    ],
+    "summary": "Monthly statistical publication with indicators for OECD countries and selected non-members.",
+    "why_it_matters": "경기·물가·노동시장 시계열을 정기적으로 보는 기본 source다.",
+    "url": "https://www.oecd.org/en/publications/serials/main-economic-indicators_g1g11c1c.html"
+  },
+  {
+    "id": "oecd-ria",
+    "title": "Regulatory Impact Analysis Guidance",
+    "authors": "OECD",
+    "year": 2026,
+    "venue": "OECD",
+    "type": "framework",
+    "track": "economic-policy",
+    "topics": [
+      "regulatory-impact-analysis"
+    ],
+    "summary": "OECD guidance and materials on regulatory policy and impact analysis.",
+    "why_it_matters": "규제정책을 옵션 비교와 비용편익 구조로 쓰게 한다.",
+    "url": "https://www.oecd.org/en/topics/regulatory-policy.html"
+  },
+  {
+    "id": "kdi-kdevelopedia",
+    "title": "K-Developedia",
+    "authors": "KDI School / Korean partners",
+    "year": 2026,
+    "venue": "K-Developedia",
+    "type": "data-source",
+    "track": "development-finance",
+    "topics": [
+      "kdi-kdevelopedia",
+      "economic-data-sources"
+    ],
+    "summary": "Online database of Korea's socioeconomic development experience.",
+    "why_it_matters": "한국 개발경험과 정책사례를 development finance / policy learning 자료로 연결한다.",
+    "url": "https://www.kdevelopedia.org/"
+  },
+  {
+    "id": "bardach-policy-analysis",
+    "title": "A Practical Guide for Policy Analysis",
+    "authors": "Eugene Bardach",
+    "year": 2012,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-policy",
+    "topics": [
+      "policy-problem-framing",
+      "policy-memo-anatomy"
+    ],
+    "summary": "Eightfold path style practical policy analysis guide.",
+    "why_it_matters": "정책 메모를 문헌요약이 아니라 결정지원 문서로 만드는 기본 문법이다.",
+    "url": "https://scholar.google.com/scholar?q=Bardach+Practical+Guide+for+Policy+Analysis"
+  },
+  {
+    "id": "gertler-impact-evaluation",
+    "title": "Impact Evaluation in Practice",
+    "authors": "Gertler et al.",
+    "year": 2016,
+    "venue": "World Bank",
+    "type": "book",
+    "track": "economic-policy",
+    "topics": [
+      "program-evaluation",
+      "logic-model"
+    ],
+    "summary": "Applied impact evaluation methods and implementation guidance.",
+    "why_it_matters": "정책평가를 theory of change, counterfactual, data collection으로 묶는 실무 기준점이다.",
+    "url": "https://scholar.google.com/scholar?q=Impact+Evaluation+in+Practice+Gertler"
+  },
+  {
+    "id": "rodrik-industrial-policy",
+    "title": "Industrial Policy for the Twenty-First Century",
+    "authors": "Dani Rodrik",
+    "year": 2004,
+    "venue": "Working Paper",
+    "type": "paper",
+    "track": "economic-policy",
+    "topics": [
+      "industrial-policy"
+    ],
+    "summary": "Framework for industrial policy under market failures and discovery externalities.",
+    "why_it_matters": "산업정책을 ideology가 아니라 information, discipline, experimentation 문제로 재구성한다.",
+    "url": "https://scholar.google.com/scholar?q=Rodrik+Industrial+Policy+for+the+Twenty-First+Century"
+  },
+  {
+    "id": "tirole-1988-industrial-organization",
+    "title": "The Theory of Industrial Organization",
+    "authors": "Jean Tirole",
+    "year": 1988,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-general",
+    "topics": [
+      "market-structure",
+      "competition-policy"
+    ],
+    "summary": "Canonical treatment of market structure and industrial organization.",
+    "why_it_matters": "시장구조와 경쟁정책을 직관이 아니라 모형과 증거로 읽게 한다.",
+    "url": "https://scholar.google.com/scholar?q=Tirole+The+Theory+of+Industrial+Organization"
+  },
+  {
+    "id": "musgrave-public-finance",
+    "title": "The Theory of Public Finance",
+    "authors": "Richard Musgrave",
+    "year": 1959,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-general",
+    "topics": [
+      "public-finance"
+    ],
+    "summary": "Classic framework for allocation, distribution, and stabilization roles of public finance.",
+    "why_it_matters": "재정정책을 지출목록이 아니라 정부 기능의 구조로 보게 한다.",
+    "url": "https://scholar.google.com/scholar?q=Musgrave+The+Theory+of+Public+Finance"
+  },
+  {
+    "id": "atkinson-inequality",
+    "title": "Inequality: What Can Be Done?",
+    "authors": "Anthony Atkinson",
+    "year": 2015,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-general",
+    "topics": [
+      "distributional-economics"
+    ],
+    "summary": "Policy-oriented account of inequality measurement and interventions.",
+    "why_it_matters": "분배정책을 평균 성장률의 부록이 아니라 독립 정책목표로 다룬다.",
+    "url": "https://scholar.google.com/scholar?q=Atkinson+Inequality+What+Can+Be+Done"
+  },
+  {
+    "id": "stiglitz-economics-public-sector",
+    "title": "Economics of the Public Sector",
+    "authors": "Joseph Stiglitz",
+    "year": 2000,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-policy",
+    "topics": [
+      "market-failure-diagnosis"
+    ],
+    "summary": "Public sector economics and market failure policy framework.",
+    "why_it_matters": "시장실패 진단을 정책수단 선택과 연결하는 입문 기준점이다.",
+    "url": "https://scholar.google.com/scholar?q=Stiglitz+Economics+of+the+Public+Sector"
+  },
+  {
+    "id": "hood-policy-instruments",
+    "title": "The Tools of Government",
+    "authors": "Christopher Hood",
+    "year": 1983,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-policy",
+    "topics": [
+      "policy-instrument-taxonomy"
+    ],
+    "summary": "Classic taxonomy of government policy instruments.",
+    "why_it_matters": "정책수단을 부처 사업명이 아니라 통제·자원·정보·조직의 조합으로 보게 한다.",
+    "url": "https://scholar.google.com/scholar?q=Christopher+Hood+The+Tools+of+Government"
+  },
+  {
+    "id": "boardman-cba",
+    "title": "Cost-Benefit Analysis: Concepts and Practice",
+    "authors": "Boardman et al.",
+    "year": 2018,
+    "venue": "Book",
+    "type": "book",
+    "track": "economic-policy",
+    "topics": [
+      "cost-benefit-analysis"
+    ],
+    "summary": "Standard applied CBA text.",
+    "why_it_matters": "정책 대안 비교, 할인율, 불확실성, 분배 고려를 한 구조로 묶는다.",
+    "url": "https://scholar.google.com/scholar?q=Boardman+Cost-Benefit+Analysis+Concepts+and+Practice"
+  },
+  {
+    "id": "bernanke-gertler-1995-credit-channel",
+    "title": "Inside the Black Box: The Credit Channel of Monetary Policy Transmission",
+    "authors": "Bernanke & Gertler",
+    "year": 1995,
+    "venue": "Journal of Economic Perspectives",
+    "type": "paper",
+    "track": "economic-policy",
+    "topics": [
+      "monetary-policy-transmission",
+      "financial-system"
+    ],
+    "summary": "Explains credit channels in monetary policy transmission.",
+    "why_it_matters": "금리정책을 은행·대차대조표·신용제약과 연결한다.",
+    "url": "https://scholar.google.com/scholar?q=Bernanke+Gertler+Inside+the+Black+Box+Credit+Channel"
+  },
+  {
+    "id": "world-bank-social-protection",
+    "title": "Social Protection and Jobs Sourcebook / Data",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank",
+    "type": "resource",
+    "track": "economic-policy",
+    "topics": [
+      "social-protection"
+    ],
+    "summary": "World Bank social protection data and analysis resources.",
+    "why_it_matters": "사회보호 정책을 coverage, adequacy, targeting, fiscal sustainability로 읽게 한다.",
+    "url": "https://www.worldbank.org/en/topic/socialprotection"
+  },
+  {
+    "id": "world-bank-global-financial-development",
+    "title": "Global Financial Development Database",
+    "authors": "World Bank",
+    "year": 2026,
+    "venue": "World Bank Data",
+    "type": "data-source",
+    "track": "economic-general",
+    "topics": [
+      "financial-system"
+    ],
+    "summary": "Financial system indicators across countries.",
+    "why_it_matters": "금융시스템을 접근성, 깊이, 안정성, 효율성 지표로 분해한다.",
+    "url": "https://www.worldbank.org/en/publication/gfdr/data/global-financial-development-database"
+  },
+  {
+    "id": "world-bank-international-debt-statistics",
+    "title": "International Debt Statistics",
+    "authors": "World Bank",
+    "year": 2025,
+    "venue": "World Bank Data",
+    "type": "resource",
+    "track": "economic-general",
+    "topics": [
+      "open-economy-macro",
+      "sovereign-debt-sustainability"
+    ],
+    "summary": "World Bank debt statistics and external debt data resources.",
+    "why_it_matters": "External debt and currency/maturity composition are core constraints for development finance and open-economy macro reading.",
+    "url": "https://www.worldbank.org/en/programs/debt-statistics/ids"
+  },
+  {
+    "id": "wolf-government-failure",
+    "title": "A Theory of Nonmarket Failure",
+    "authors": "Charles Wolf Jr.",
+    "year": 1979,
+    "venue": "Journal of Law and Economics",
+    "type": "paper",
+    "track": "economic-policy",
+    "topics": [
+      "government-failure",
+      "policy-problem-framing"
+    ],
+    "summary": "Classic articulation of government/nonmarket failure as a counterpart to market failure.",
+    "why_it_matters": "Prevents the lazy jump from market failure diagnosis to automatic government intervention.",
+    "url": "https://scholar.google.com/scholar?q=Wolf+A+Theory+of+Nonmarket+Failure"
+  }
+]

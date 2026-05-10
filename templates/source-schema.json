@@ -1,0 +1,13 @@
+{
+  "id": "stable-source-id",
+  "title": "Source title",
+  "institution": "Institution name",
+  "type": "indicator-database | project-database | finance-portal | results-system | evaluation-repository | standard | institution",
+  "track": "economic-general | economic-policy | development-finance | causal-inference | ml-economics",
+  "tier": "primary-official | primary-official-independent | secondary-knowledge | standard",
+  "coverage": "What this source covers.",
+  "useFor": "What this source should be used for.",
+  "caution": "How this source can mislead readers.",
+  "url": "https://example.org",
+  "linkedNodes": []
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas - economic policy autodidact</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.SITE_BASE = '../';</script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="../">economic policy autodidact</a>
+      <nav class="nav">
+        <a href="../">Home</a>
+        <a href="../track/?id=economic-policy">Policy</a>
+        <a href="../track/?id=development-finance">Development finance</a>
+        <a href="../sources/">Sources</a>
+        <a href="../workbench/">Workbench</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">global atlas</div>
+        <h1>Node, source, and evidence atlas.</h1>
+        <p class="lede">경제일반, 경제정책, 개발금융, causal inference, ML economics를 같은 그래프에서 필터링한다. 모든 항목은 안정적인 ID와 typed edge를 가진다.</p>
+      </div>
+      <aside class="meta-panel">
+        <h3>Accumulation principle</h3>
+        <p class="muted">새 설명을 쓰기 전에 새 노드를 만들고 edge를 연결해라. 산문부터 쓰면 사이트가 곧 무너진다.</p>
+        <p class="mono muted" data-count></p>
+      </aside>
+    </section>
+
+    <section class="section grid side">
+      <main>
+        <div class="card">
+          <h2>Find nodes</h2>
+          <div class="search-row">
+            <input data-search placeholder="search: World Bank, DML, WDI, policy memo, DiD...">
+            <select data-track></select>
+            <select data-type></select>
+          </div>
+        </div>
+        <div class="section node-list" data-node-list></div>
+        <section class="section card">
+          <h2>Relation matrix</h2>
+          <p class="muted">원본의 cohort × evidence matrix를 node × relation × source matrix로 바꾼 자리다.</p>
+          <div class="matrix" data-matrix></div>
+        </section>
+      </main>
+      <aside class="sidebar">
+        <div class="card detail-box" data-detail></div>
+        <div class="card section">
+          <h3>Knowledge stack</h3>
+          <div data-trail></div>
+          <hr>
+          <button data-clear-trail>clear</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">Atlas is generated from data/nodes.json, data/edges.json, data/papers.json, data/sources.json, and data/tracks.json.</footer>
+  </div>
+  <script src="../assets/knowledge.js"></script>
+  <script src="../assets/atlas.js"></script>
+</body>
+</html>

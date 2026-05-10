@@ -1,0 +1,1244 @@
+[
+  {
+    "source": "causal-inference",
+    "target": "treatment-effects",
+    "relation": "contains",
+    "why": "Treatment-effect parameters are the root of causal interpretation."
+  },
+  {
+    "source": "causal-inference",
+    "target": "selection-bias",
+    "relation": "contains",
+    "why": "Selection bias explains why raw comparisons fail."
+  },
+  {
+    "source": "causal-inference",
+    "target": "iv-late",
+    "relation": "contains",
+    "why": "IV is a design family that identifies complier-local effects."
+  },
+  {
+    "source": "causal-inference",
+    "target": "difference-in-differences",
+    "relation": "contains",
+    "why": "DiD is a core panel/policy-evaluation design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "regression-discontinuity",
+    "relation": "contains",
+    "why": "RD is a core assignment-rule design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "synthetic-control",
+    "relation": "contains",
+    "why": "Synthetic control is a core comparative-case design."
+  },
+  {
+    "source": "ml-economics",
+    "target": "prediction-vs-causation",
+    "relation": "contains",
+    "why": "The track must begin by separating prediction from intervention."
+  },
+  {
+    "source": "ml-economics",
+    "target": "double-machine-learning",
+    "relation": "contains",
+    "why": "DML is the central framework for ML-assisted causal parameter estimation."
+  },
+  {
+    "source": "ml-economics",
+    "target": "causal-forest",
+    "relation": "contains",
+    "why": "Causal forests anchor heterogeneous-effect estimation."
+  },
+  {
+    "source": "ml-economics",
+    "target": "policy-learning",
+    "relation": "contains",
+    "why": "Policy learning turns treatment-effect estimates into assignment rules."
+  },
+  {
+    "source": "selection-bias",
+    "target": "unconfoundedness",
+    "relation": "requires",
+    "why": "Selection-on-observables designs need conditional exchangeability."
+  },
+  {
+    "source": "selection-bias",
+    "target": "overlap-positivity",
+    "relation": "requires",
+    "why": "Comparable treated and untreated units must exist."
+  },
+  {
+    "source": "dag-backdoor",
+    "target": "bad-controls",
+    "relation": "warns_against",
+    "why": "Backdoor logic separates valid controls from harmful controls."
+  },
+  {
+    "source": "unconfoundedness",
+    "target": "propensity-score",
+    "relation": "enables",
+    "why": "Propensity scores are meaningful under observed-confounding designs."
+  },
+  {
+    "source": "propensity-score",
+    "target": "matching-weighting-aipw",
+    "relation": "feeds",
+    "why": "The propensity score supports matching, weighting, and AIPW."
+  },
+  {
+    "source": "matching-weighting-aipw",
+    "target": "double-machine-learning",
+    "relation": "extends_to",
+    "why": "DML generalizes nuisance estimation while protecting the target parameter."
+  },
+  {
+    "source": "nuisance-functions",
+    "target": "orthogonal-score",
+    "relation": "requires",
+    "why": "Orthogonality is defined against nuisance perturbations."
+  },
+  {
+    "source": "nuisance-functions",
+    "target": "cross-fitting",
+    "relation": "requires",
+    "why": "Flexible nuisance estimates need out-of-fold evaluation."
+  },
+  {
+    "source": "orthogonal-score",
+    "target": "double-machine-learning",
+    "relation": "feeds",
+    "why": "Orthogonal scores are a core DML ingredient."
+  },
+  {
+    "source": "cross-fitting",
+    "target": "double-machine-learning",
+    "relation": "feeds",
+    "why": "Cross-fitting is a core DML protocol."
+  },
+  {
+    "source": "double-machine-learning",
+    "target": "causal-forest",
+    "relation": "adjacent",
+    "why": "Both use nuisance adjustment and honest/fold-based logic for causal targets."
+  },
+  {
+    "source": "causal-forest",
+    "target": "policy-learning",
+    "relation": "feeds",
+    "why": "CATE estimates can feed targeting and policy-rule evaluation."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "parallel-trends",
+    "relation": "requires",
+    "why": "Parallel trends identifies the missing untreated trend."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "event-study",
+    "relation": "implements",
+    "why": "Event studies display dynamic DiD patterns and diagnostics."
+  },
+  {
+    "source": "iv-late",
+    "target": "exclusion-restriction",
+    "relation": "requires",
+    "why": "The instrument must not directly affect the outcome."
+  },
+  {
+    "source": "iv-late",
+    "target": "monotonicity",
+    "relation": "requires",
+    "why": "No defiers supports the LATE interpretation."
+  },
+  {
+    "source": "prediction-vs-causation",
+    "target": "regularization-bias",
+    "relation": "warns_against",
+    "why": "Predictive shrinkage can bias causal parameters."
+  },
+  {
+    "source": "regularization-bias",
+    "target": "orthogonal-score",
+    "relation": "motivates",
+    "why": "Orthogonalization reduces first-order bias from nuisance estimation errors."
+  },
+  {
+    "source": "causal-inference",
+    "target": "sensitivity-analysis",
+    "relation": "contains",
+    "why": "Sensitivity analysis is a core design layer."
+  },
+  {
+    "source": "treatment-effects",
+    "target": "sutva-consistency",
+    "relation": "requires",
+    "why": "Potential outcomes need a stable treatment and outcome definition."
+  },
+  {
+    "source": "iv-late",
+    "target": "weak-instruments",
+    "relation": "warns_against",
+    "why": "Weak first stages undermine IV interpretation and precision."
+  },
+  {
+    "source": "iv-late",
+    "target": "instrument-independence",
+    "relation": "requires",
+    "why": "IV requires as-good-as-random instrument assignment."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "staggered-did",
+    "relation": "extends_to",
+    "why": "Staggered timing is the common modern DiD setting."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "twfe-warning",
+    "relation": "warns_against",
+    "why": "TWFE can fail under heterogeneous effects."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "no-anticipation",
+    "relation": "requires",
+    "why": "Anticipation can create pre-treatment responses."
+  },
+  {
+    "source": "difference-in-differences",
+    "target": "stable-composition",
+    "relation": "requires",
+    "why": "Changing composition can mimic treatment dynamics."
+  },
+  {
+    "source": "event-study",
+    "target": "staggered-did",
+    "relation": "adjacent",
+    "why": "Event studies often appear in staggered designs."
+  },
+  {
+    "source": "event-study",
+    "target": "twfe-warning",
+    "relation": "warns_against",
+    "why": "Dynamic TWFE event studies can be hard to interpret."
+  },
+  {
+    "source": "regression-discontinuity",
+    "target": "local-treatment-effect",
+    "relation": "identifies",
+    "why": "RD identifies a local effect near the cutoff."
+  },
+  {
+    "source": "regression-discontinuity",
+    "target": "manipulation-test",
+    "relation": "requires",
+    "why": "Manipulation diagnostics support RD credibility."
+  },
+  {
+    "source": "regression-discontinuity",
+    "target": "continuity-at-cutoff",
+    "relation": "requires",
+    "why": "Continuity identifies the missing counterfactual near the cutoff."
+  },
+  {
+    "source": "regression-discontinuity",
+    "target": "no-manipulation",
+    "relation": "requires",
+    "why": "Precise sorting around the cutoff breaks RD comparability."
+  },
+  {
+    "source": "synthetic-control",
+    "target": "placebo-tests",
+    "relation": "requires",
+    "why": "Placebo tests are a standard synthetic-control diagnostic."
+  },
+  {
+    "source": "synthetic-control",
+    "target": "donor-pool",
+    "relation": "requires",
+    "why": "A credible donor pool is necessary for synthetic control."
+  },
+  {
+    "source": "synthetic-control",
+    "target": "no-interference",
+    "relation": "requires",
+    "why": "Spillovers into donors break the comparison."
+  },
+  {
+    "source": "synthetic-control",
+    "target": "good-pre-fit",
+    "relation": "requires",
+    "why": "Poor pre-fit weakens the synthetic-control claim."
+  },
+  {
+    "source": "sensitivity-analysis",
+    "target": "negative-controls",
+    "relation": "implements",
+    "why": "Negative controls are a sensitivity-analysis tool."
+  },
+  {
+    "source": "sensitivity-analysis",
+    "target": "placebo-tests",
+    "relation": "implements",
+    "why": "Placebo tests are a sensitivity-analysis tool."
+  },
+  {
+    "source": "double-machine-learning",
+    "target": "sample-splitting-validity",
+    "relation": "requires",
+    "why": "Cross-fitting only works if splitting prevents leakage."
+  },
+  {
+    "source": "causal-forest",
+    "target": "heterogeneous-treatment-effects",
+    "relation": "estimates",
+    "why": "Causal forests estimate conditional treatment heterogeneity."
+  },
+  {
+    "source": "policy-learning",
+    "target": "welfare-objective",
+    "relation": "requires",
+    "why": "Policy learning needs a welfare target."
+  },
+  {
+    "source": "policy-learning",
+    "target": "targeting-threshold",
+    "relation": "implements",
+    "why": "Simple targeting rules use thresholds."
+  },
+  {
+    "source": "policy-learning",
+    "target": "transportability",
+    "relation": "requires",
+    "why": "A learned policy must transport to the deployment setting."
+  },
+  {
+    "source": "policy-learning",
+    "target": "stable-policy-environment",
+    "relation": "requires",
+    "why": "Policy environments can shift after deployment."
+  },
+  {
+    "source": "economic-general",
+    "target": "national-accounts",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "inflation-labor-growth",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "open-economy-macro",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "market-structure",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "public-finance",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "distributional-economics",
+    "relation": "contains",
+    "why": "경제일반의 entry node."
+  },
+  {
+    "source": "economic-general",
+    "target": "national-accounts",
+    "relation": "maps_to",
+    "why": "Route lane: measure."
+  },
+  {
+    "source": "economic-general",
+    "target": "inflation-labor-growth",
+    "relation": "maps_to",
+    "why": "Route lane: measure."
+  },
+  {
+    "source": "economic-general",
+    "target": "economic-data-sources",
+    "relation": "maps_to",
+    "why": "Route lane: measure."
+  },
+  {
+    "source": "economic-general",
+    "target": "market-structure",
+    "relation": "maps_to",
+    "why": "Route lane: mechanism."
+  },
+  {
+    "source": "economic-general",
+    "target": "open-economy-macro",
+    "relation": "maps_to",
+    "why": "Route lane: mechanism."
+  },
+  {
+    "source": "economic-general",
+    "target": "financial-system",
+    "relation": "maps_to",
+    "why": "Route lane: mechanism."
+  },
+  {
+    "source": "economic-general",
+    "target": "public-finance",
+    "relation": "maps_to",
+    "why": "Route lane: constraint."
+  },
+  {
+    "source": "economic-general",
+    "target": "distributional-economics",
+    "relation": "maps_to",
+    "why": "Route lane: constraint."
+  },
+  {
+    "source": "economic-general",
+    "target": "sovereign-debt-sustainability",
+    "relation": "maps_to",
+    "why": "Route lane: constraint."
+  },
+  {
+    "source": "economic-policy",
+    "target": "policy-problem-framing",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "policy-instrument-taxonomy",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "fiscal-policy",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "industrial-policy",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "regulatory-impact-analysis",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "program-evaluation",
+    "relation": "contains",
+    "why": "경제정책의 entry node."
+  },
+  {
+    "source": "economic-policy",
+    "target": "policy-problem-framing",
+    "relation": "maps_to",
+    "why": "Route lane: frame."
+  },
+  {
+    "source": "economic-policy",
+    "target": "market-failure-diagnosis",
+    "relation": "maps_to",
+    "why": "Route lane: frame."
+  },
+  {
+    "source": "economic-policy",
+    "target": "government-failure",
+    "relation": "maps_to",
+    "why": "Route lane: frame."
+  },
+  {
+    "source": "economic-policy",
+    "target": "policy-instrument-taxonomy",
+    "relation": "maps_to",
+    "why": "Route lane: choose."
+  },
+  {
+    "source": "economic-policy",
+    "target": "fiscal-policy",
+    "relation": "maps_to",
+    "why": "Route lane: choose."
+  },
+  {
+    "source": "economic-policy",
+    "target": "industrial-policy",
+    "relation": "maps_to",
+    "why": "Route lane: choose."
+  },
+  {
+    "source": "economic-policy",
+    "target": "social-protection",
+    "relation": "maps_to",
+    "why": "Route lane: choose."
+  },
+  {
+    "source": "economic-policy",
+    "target": "cost-benefit-analysis",
+    "relation": "maps_to",
+    "why": "Route lane: evaluate."
+  },
+  {
+    "source": "economic-policy",
+    "target": "regulatory-impact-analysis",
+    "relation": "maps_to",
+    "why": "Route lane: evaluate."
+  },
+  {
+    "source": "economic-policy",
+    "target": "program-evaluation",
+    "relation": "maps_to",
+    "why": "Route lane: evaluate."
+  },
+  {
+    "source": "economic-policy",
+    "target": "policy-memo-anatomy",
+    "relation": "maps_to",
+    "why": "Route lane: write."
+  },
+  {
+    "source": "economic-policy",
+    "target": "logic-model",
+    "relation": "maps_to",
+    "why": "Route lane: write."
+  },
+  {
+    "source": "economic-policy",
+    "target": "result-indicators",
+    "relation": "maps_to",
+    "why": "Route lane: write."
+  },
+  {
+    "source": "development-finance",
+    "target": "world-bank-group",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "project-cycle",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "mdb-financing-instruments",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "results-framework",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "development-finance-data-stack",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "ieg-evaluation",
+    "relation": "contains",
+    "why": "개발금융 · MDB의 entry node."
+  },
+  {
+    "source": "development-finance",
+    "target": "world-bank-group",
+    "relation": "maps_to",
+    "why": "Route lane: institution."
+  },
+  {
+    "source": "development-finance",
+    "target": "ibrd-ida",
+    "relation": "maps_to",
+    "why": "Route lane: institution."
+  },
+  {
+    "source": "development-finance",
+    "target": "ifc-private-sector",
+    "relation": "maps_to",
+    "why": "Route lane: institution."
+  },
+  {
+    "source": "development-finance",
+    "target": "miga-guarantees",
+    "relation": "maps_to",
+    "why": "Route lane: institution."
+  },
+  {
+    "source": "development-finance",
+    "target": "mdb-financing-instruments",
+    "relation": "maps_to",
+    "why": "Route lane: instrument."
+  },
+  {
+    "source": "development-finance",
+    "target": "ida-grants-credits",
+    "relation": "maps_to",
+    "why": "Route lane: instrument."
+  },
+  {
+    "source": "development-finance",
+    "target": "policy-based-financing",
+    "relation": "maps_to",
+    "why": "Route lane: instrument."
+  },
+  {
+    "source": "development-finance",
+    "target": "private-capital-mobilization",
+    "relation": "maps_to",
+    "why": "Route lane: instrument."
+  },
+  {
+    "source": "development-finance",
+    "target": "country-partnership-framework",
+    "relation": "maps_to",
+    "why": "Route lane: cycle."
+  },
+  {
+    "source": "development-finance",
+    "target": "project-cycle",
+    "relation": "maps_to",
+    "why": "Route lane: cycle."
+  },
+  {
+    "source": "development-finance",
+    "target": "procurement-fiduciary",
+    "relation": "maps_to",
+    "why": "Route lane: cycle."
+  },
+  {
+    "source": "development-finance",
+    "target": "results-framework",
+    "relation": "maps_to",
+    "why": "Route lane: results."
+  },
+  {
+    "source": "development-finance",
+    "target": "wbg-scorecard",
+    "relation": "maps_to",
+    "why": "Route lane: results."
+  },
+  {
+    "source": "development-finance",
+    "target": "ieg-evaluation",
+    "relation": "maps_to",
+    "why": "Route lane: results."
+  },
+  {
+    "source": "development-finance",
+    "target": "wdi-databank",
+    "relation": "maps_to",
+    "why": "Route lane: data."
+  },
+  {
+    "source": "development-finance",
+    "target": "world-bank-projects-operations",
+    "relation": "maps_to",
+    "why": "Route lane: data."
+  },
+  {
+    "source": "development-finance",
+    "target": "wbg-finances-one",
+    "relation": "maps_to",
+    "why": "Route lane: data."
+  },
+  {
+    "source": "development-finance",
+    "target": "oda-iati",
+    "relation": "maps_to",
+    "why": "Route lane: data."
+  },
+  {
+    "source": "causal-inference",
+    "target": "dag-backdoor",
+    "relation": "contains",
+    "why": "Causal Inference의 entry node."
+  },
+  {
+    "source": "causal-inference",
+    "target": "treatment-effects",
+    "relation": "maps_to",
+    "why": "Route lane: estimand."
+  },
+  {
+    "source": "causal-inference",
+    "target": "selection-bias",
+    "relation": "maps_to",
+    "why": "Route lane: estimand."
+  },
+  {
+    "source": "causal-inference",
+    "target": "unconfoundedness",
+    "relation": "maps_to",
+    "why": "Route lane: assumption."
+  },
+  {
+    "source": "causal-inference",
+    "target": "overlap-positivity",
+    "relation": "maps_to",
+    "why": "Route lane: assumption."
+  },
+  {
+    "source": "causal-inference",
+    "target": "parallel-trends",
+    "relation": "maps_to",
+    "why": "Route lane: assumption."
+  },
+  {
+    "source": "causal-inference",
+    "target": "exclusion-restriction",
+    "relation": "maps_to",
+    "why": "Route lane: assumption."
+  },
+  {
+    "source": "causal-inference",
+    "target": "matching-weighting-aipw",
+    "relation": "maps_to",
+    "why": "Route lane: design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "iv-late",
+    "relation": "maps_to",
+    "why": "Route lane: design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "difference-in-differences",
+    "relation": "maps_to",
+    "why": "Route lane: design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "regression-discontinuity",
+    "relation": "maps_to",
+    "why": "Route lane: design."
+  },
+  {
+    "source": "causal-inference",
+    "target": "event-study",
+    "relation": "maps_to",
+    "why": "Route lane: diagnostic."
+  },
+  {
+    "source": "causal-inference",
+    "target": "sensitivity-analysis",
+    "relation": "maps_to",
+    "why": "Route lane: diagnostic."
+  },
+  {
+    "source": "causal-inference",
+    "target": "bad-controls",
+    "relation": "maps_to",
+    "why": "Route lane: diagnostic."
+  },
+  {
+    "source": "ml-economics",
+    "target": "regularization-bias",
+    "relation": "contains",
+    "why": "Machine Learning in Economics의 entry node."
+  },
+  {
+    "source": "ml-economics",
+    "target": "nuisance-functions",
+    "relation": "contains",
+    "why": "Machine Learning in Economics의 entry node."
+  },
+  {
+    "source": "ml-economics",
+    "target": "prediction-vs-causation",
+    "relation": "maps_to",
+    "why": "Route lane: target."
+  },
+  {
+    "source": "ml-economics",
+    "target": "treatment-effects",
+    "relation": "maps_to",
+    "why": "Route lane: target."
+  },
+  {
+    "source": "ml-economics",
+    "target": "policy-learning",
+    "relation": "maps_to",
+    "why": "Route lane: target."
+  },
+  {
+    "source": "ml-economics",
+    "target": "nuisance-functions",
+    "relation": "maps_to",
+    "why": "Route lane: nuisance."
+  },
+  {
+    "source": "ml-economics",
+    "target": "orthogonal-score",
+    "relation": "maps_to",
+    "why": "Route lane: nuisance."
+  },
+  {
+    "source": "ml-economics",
+    "target": "cross-fitting",
+    "relation": "maps_to",
+    "why": "Route lane: nuisance."
+  },
+  {
+    "source": "ml-economics",
+    "target": "causal-forest",
+    "relation": "maps_to",
+    "why": "Route lane: heterogeneity."
+  },
+  {
+    "source": "ml-economics",
+    "target": "regularization-bias",
+    "relation": "maps_to",
+    "why": "Route lane: failure."
+  },
+  {
+    "source": "ml-economics",
+    "target": "leakage",
+    "relation": "maps_to",
+    "why": "Route lane: failure."
+  },
+  {
+    "source": "ml-economics",
+    "target": "black-box-policy-without-welfare",
+    "relation": "maps_to",
+    "why": "Route lane: failure."
+  },
+  {
+    "source": "economic-general",
+    "target": "economic-policy",
+    "relation": "feeds",
+    "why": "경제정책은 경제일반의 측정 언어와 제약 위에서 설계된다."
+  },
+  {
+    "source": "economic-policy",
+    "target": "development-finance",
+    "relation": "feeds",
+    "why": "개발금융은 경제정책 문제를 재원·성과·집행 구조로 번역한다."
+  },
+  {
+    "source": "causal-inference",
+    "target": "program-evaluation",
+    "relation": "enables",
+    "why": "정책평가는 counterfactual과 identification을 필요로 한다."
+  },
+  {
+    "source": "program-evaluation",
+    "target": "difference-in-differences",
+    "relation": "uses",
+    "why": "DiD는 정책평가의 대표 설계 중 하나다."
+  },
+  {
+    "source": "program-evaluation",
+    "target": "double-machine-learning",
+    "relation": "uses",
+    "why": "DML은 고차원 공변량을 가진 정책효과 추정에서 쓰일 수 있다."
+  },
+  {
+    "source": "program-evaluation",
+    "target": "causal-forest",
+    "relation": "uses",
+    "why": "CATE와 targeting 평가에 causal forest를 쓸 수 있다."
+  },
+  {
+    "source": "policy-problem-framing",
+    "target": "market-failure-diagnosis",
+    "relation": "requires",
+    "why": "정책문제는 시장실패 유형을 분리해야 한다."
+  },
+  {
+    "source": "policy-problem-framing",
+    "target": "government-failure",
+    "relation": "warns_against",
+    "why": "정부개입 실패 가능성을 진단해야 한다."
+  },
+  {
+    "source": "policy-problem-framing",
+    "target": "policy-instrument-taxonomy",
+    "relation": "feeds",
+    "why": "문제정의가 정책수단 선택으로 이어진다."
+  },
+  {
+    "source": "market-failure-diagnosis",
+    "target": "policy-instrument-taxonomy",
+    "relation": "feeds",
+    "why": "실패 유형이 수단군을 좁힌다."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "fiscal-policy",
+    "relation": "contains",
+    "why": "재정정책은 대표 정책수단군이다."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "industrial-policy",
+    "relation": "contains",
+    "why": "산업정책은 조정·학습 실패에 대응한다."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "competition-policy",
+    "relation": "contains",
+    "why": "경쟁정책은 시장지배력에 대응한다."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "social-protection",
+    "relation": "contains",
+    "why": "사회보호는 위험공유·빈곤완화 수단이다."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "climate-policy",
+    "relation": "contains",
+    "why": "기후정책은 외부성과 전환위험을 다룬다."
+  },
+  {
+    "source": "cost-benefit-analysis",
+    "target": "regulatory-impact-analysis",
+    "relation": "feeds",
+    "why": "RIA는 대안별 비용편익 비교를 필요로 한다."
+  },
+  {
+    "source": "logic-model",
+    "target": "result-indicators",
+    "relation": "requires",
+    "why": "성과지표는 logic model의 각 단계에 붙어야 한다."
+  },
+  {
+    "source": "result-indicators",
+    "target": "metric-target-mismatch",
+    "relation": "warns_against",
+    "why": "지표와 목표의 불일치를 막아야 한다."
+  },
+  {
+    "source": "program-evaluation",
+    "target": "attribution-vs-contribution",
+    "relation": "warns_against",
+    "why": "평가는 attribution과 contribution을 구분한다."
+  },
+  {
+    "source": "world-bank-group",
+    "target": "ibrd-ida",
+    "relation": "contains",
+    "why": "IBRD/IDA는 World Bank의 공공부문 창구다."
+  },
+  {
+    "source": "world-bank-group",
+    "target": "ifc-private-sector",
+    "relation": "contains",
+    "why": "IFC는 WBG의 민간부문 투자 창구다."
+  },
+  {
+    "source": "world-bank-group",
+    "target": "miga-guarantees",
+    "relation": "contains",
+    "why": "MIGA는 WBG의 보증·위험완화 창구다."
+  },
+  {
+    "source": "ibrd-ida",
+    "target": "ida-grants-credits",
+    "relation": "contains",
+    "why": "IDA grants/credits는 저소득국 양허성 재원이다."
+  },
+  {
+    "source": "ibrd-ida",
+    "target": "policy-based-financing",
+    "relation": "contains",
+    "why": "DPF는 정책·제도개혁 기반 재정지원이다."
+  },
+  {
+    "source": "ibrd-ida",
+    "target": "sovereign-debt-sustainability",
+    "relation": "requires",
+    "why": "주권차입은 debt sustainability를 통과해야 한다."
+  },
+  {
+    "source": "ifc-private-sector",
+    "target": "private-capital-mobilization",
+    "relation": "feeds",
+    "why": "IFC는 민간자본 동원과 additionality를 다룬다."
+  },
+  {
+    "source": "miga-guarantees",
+    "target": "private-capital-mobilization",
+    "relation": "feeds",
+    "why": "보증은 위험을 낮춰 민간자본을 유도한다."
+  },
+  {
+    "source": "mdb-financing-instruments",
+    "target": "ida-grants-credits",
+    "relation": "contains",
+    "why": "IDA는 MDB 상품군의 양허성 재원이다."
+  },
+  {
+    "source": "mdb-financing-instruments",
+    "target": "policy-based-financing",
+    "relation": "contains",
+    "why": "정책기반금융은 MDB 상품군 중 하나다."
+  },
+  {
+    "source": "mdb-financing-instruments",
+    "target": "private-capital-mobilization",
+    "relation": "contains",
+    "why": "민간자본 동원은 MDB의 중요한 financing channel이다."
+  },
+  {
+    "source": "project-cycle",
+    "target": "country-partnership-framework",
+    "relation": "requires",
+    "why": "프로젝트는 국가전략과 파이프라인에 묶인다."
+  },
+  {
+    "source": "project-cycle",
+    "target": "results-framework",
+    "relation": "requires",
+    "why": "사업은 results framework로 성과를 정의한다."
+  },
+  {
+    "source": "project-cycle",
+    "target": "procurement-fiduciary",
+    "relation": "requires",
+    "why": "조달·재무관리는 implementation risk의 핵심이다."
+  },
+  {
+    "source": "project-cycle",
+    "target": "fiduciary-safeguards-esf",
+    "relation": "requires",
+    "why": "환경사회 리스크와 safeguard는 사업 설계 제약이다."
+  },
+  {
+    "source": "project-cycle",
+    "target": "ieg-evaluation",
+    "relation": "leads_to",
+    "why": "완료 뒤 독립평가와 검증으로 이어진다."
+  },
+  {
+    "source": "results-framework",
+    "target": "wbg-scorecard",
+    "relation": "feeds",
+    "why": "사업성과 지표는 포트폴리오 scorecard와 다른 층위지만 연결된다."
+  },
+  {
+    "source": "results-framework",
+    "target": "ieg-evaluation",
+    "relation": "feeds",
+    "why": "IEG는 성과프레임워크와 완료보고를 검증한다."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "wdi-databank",
+    "relation": "contains",
+    "why": "국가 맥락과 개발지표 source layer."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "world-bank-projects-operations",
+    "relation": "contains",
+    "why": "프로젝트 pipeline과 문서 source layer."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "wbg-finances-one",
+    "relation": "contains",
+    "why": "금융 흐름 source layer."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "oda-iati",
+    "relation": "contains",
+    "why": "ODA 활동·거래 source layer."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "pip-poverty-platform",
+    "relation": "contains",
+    "why": "빈곤·불평등 source layer."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "enterprise-surveys",
+    "relation": "contains",
+    "why": "기업환경 microdata source layer."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "wdi-databank",
+    "relation": "contains",
+    "why": "WDI/DataBank는 개발지표 source다."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "imf-data",
+    "relation": "contains",
+    "why": "IMF Data는 macro-financial source다."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "oecd-data",
+    "relation": "contains",
+    "why": "OECD Data는 비교 가능한 정책지표 source다."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "kdi-kdevelopedia",
+    "relation": "contains",
+    "why": "K-Developedia는 한국 개발경험 사례 source다."
+  },
+  {
+    "source": "distributional-economics",
+    "target": "pip-poverty-platform",
+    "relation": "uses",
+    "why": "빈곤·불평등 측정은 PIP를 활용할 수 있다."
+  },
+  {
+    "source": "financial-system",
+    "target": "enterprise-surveys",
+    "relation": "uses",
+    "why": "기업금융 제약은 Enterprise Surveys로 볼 수 있다."
+  },
+  {
+    "source": "climate-policy",
+    "target": "climate-finance",
+    "relation": "feeds",
+    "why": "기후정책은 기후금융 구조로 구현될 수 있다."
+  },
+  {
+    "source": "sovereign-debt-sustainability",
+    "target": "ida-grants-credits",
+    "relation": "constrains",
+    "why": "부채위험은 grant/credit 조건 선택에 영향을 준다."
+  },
+  {
+    "source": "private-capital-mobilization",
+    "target": "additionality-overclaim",
+    "relation": "warns_against",
+    "why": "민간자본 동원의 핵심 실패모드는 additionality 과장이다."
+  },
+  {
+    "source": "development-finance",
+    "target": "development-finance-instrument-choice",
+    "relation": "contains",
+    "why": "The workbench operationalizes the development-finance track."
+  },
+  {
+    "source": "development-finance-instrument-choice",
+    "target": "mdb-financing-instruments",
+    "relation": "implements",
+    "why": "The simulator chooses among MDB financing instruments."
+  },
+  {
+    "source": "development-finance-instrument-choice",
+    "target": "sovereign-debt-sustainability",
+    "relation": "requires",
+    "why": "Debt risk constrains whether lending, grants, or guarantees are credible."
+  },
+  {
+    "source": "development-finance-instrument-choice",
+    "target": "private-capital-mobilization",
+    "relation": "adjacent",
+    "why": "Private revenue potential and risk allocation affect mobilization choices."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "monetary-policy-transmission",
+    "relation": "contains",
+    "why": "Monetary policy is a core macro policy instrument family."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "labor-market-policy",
+    "relation": "contains",
+    "why": "Labor policy is a core household and firm-side policy instrument family."
+  },
+  {
+    "source": "policy-instrument-taxonomy",
+    "target": "housing-policy",
+    "relation": "contains",
+    "why": "Housing policy combines regulation, taxation, finance, and public provision instruments."
+  },
+  {
+    "source": "development-finance-data-stack",
+    "target": "commitment-disbursement-confusion",
+    "relation": "warns_against",
+    "why": "Development finance sources often mix approved commitments and actual disbursements."
+  },
+  {
+    "source": "climate-finance",
+    "target": "greenwashing-risk",
+    "relation": "warns_against",
+    "why": "Climate finance claims need MRV and additionality safeguards."
+  },
+  {
+    "source": "miga-guarantees",
+    "target": "contingent-liability-neglect",
+    "relation": "warns_against",
+    "why": "Guarantees create contingent fiscal and risk-transfer obligations."
+  },
+  {
+    "source": "result-indicators",
+    "target": "goodhart-law",
+    "relation": "warns_against",
+    "why": "Targets can distort behavior when indicators become goals."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "indicator-shopping",
+    "relation": "warns_against",
+    "why": "Selecting indicators after the argument creates weak policy evidence."
+  },
+  {
+    "source": "economic-data-sources",
+    "target": "unit-confusion",
+    "relation": "warns_against",
+    "why": "Cross-source comparison fails when units, vintages, or denominators differ."
+  },
+  {
+    "source": "economic-policy",
+    "target": "topic-dump-without-route",
+    "relation": "warns_against",
+    "why": "Policy content must follow problem, instrument, evaluation, implementation route."
+  },
+  {
+    "source": "economic-policy",
+    "target": "source-list-without-question",
+    "relation": "warns_against",
+    "why": "Source lists without a policy question do not produce insight."
+  },
+  {
+    "source": "oda-iati",
+    "target": "transaction-type-confusion",
+    "relation": "warns_against",
+    "why": "Aid transparency data require transaction-type discipline."
+  },
+  {
+    "source": "kdi-kdevelopedia",
+    "target": "korea-model-copying",
+    "relation": "warns_against",
+    "why": "Korean development case repositories require transfer-condition checks."
+  }
+]

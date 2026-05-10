@@ -1,0 +1,286 @@
+[
+  {
+    "id": "world-bank-wdi-source",
+    "title": "World Development Indicators",
+    "institution": "World Bank",
+    "type": "indicator-database",
+    "track": "economic-general",
+    "tier": "primary-official",
+    "coverage": "Global country-level development indicators",
+    "useFor": "macro context, demographics, poverty proxies, infrastructure, education, health, external sector",
+    "caution": "WDI is context data, not project impact evidence. Check series definition, units, base years, and missingness.",
+    "url": "https://databank.worldbank.org/source/world-development-indicators",
+    "linkedNodes": [
+      "wdi-databank",
+      "economic-data-sources",
+      "national-accounts",
+      "inflation-labor-growth",
+      "development-finance-data-stack"
+    ]
+  },
+  {
+    "id": "world-bank-projects-ops-source",
+    "title": "World Bank Projects & Operations",
+    "institution": "World Bank",
+    "type": "project-database",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Lending projects, basic project metadata, sectors, themes, commitments, documents",
+    "useFor": "project pipeline, approval stage, product line, country, sector, project documents",
+    "caution": "Commitment amount is not disbursement, output, outcome, or impact. Read document stage before interpreting numbers.",
+    "url": "https://projects.worldbank.org/",
+    "linkedNodes": [
+      "world-bank-projects-operations",
+      "project-cycle",
+      "development-finance-data-stack",
+      "commitment-disbursement-confusion"
+    ]
+  },
+  {
+    "id": "wbg-finances-one-source",
+    "title": "World Bank Group Finances One",
+    "institution": "World Bank Group",
+    "type": "finance-portal",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Public WBG finance data across IBRD/IDA lending, IFC investments, MIGA guarantees, trust funds, procurement, budgets, financial statements",
+    "useFor": "commitments, disbursements, financial product comparison, portfolio finance",
+    "caution": "Match institution, product, fiscal year, approval date, and transaction type before comparing values.",
+    "url": "https://financesone.worldbank.org/",
+    "linkedNodes": [
+      "wbg-finances-one",
+      "ibrd-ida",
+      "ifc-private-sector",
+      "miga-guarantees",
+      "development-finance-data-stack"
+    ]
+  },
+  {
+    "id": "world-bank-scorecard-source",
+    "title": "World Bank Group Scorecard",
+    "institution": "World Bank Group",
+    "type": "results-system",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "WBG-level mission, client context, and results indicators",
+    "useFor": "portfolio-level monitoring, mission narrative, result categories",
+    "caution": "Portfolio indicators are not automatic causal attribution at project level.",
+    "url": "https://scorecard.worldbank.org/",
+    "linkedNodes": [
+      "wbg-scorecard",
+      "results-framework",
+      "attribution-vs-contribution",
+      "goodhart-law"
+    ]
+  },
+  {
+    "id": "ieg-source",
+    "title": "Independent Evaluation Group",
+    "institution": "World Bank Group",
+    "type": "evaluation-repository",
+    "track": "development-finance",
+    "tier": "primary-official-independent",
+    "coverage": "Project, country, sector, thematic evaluations and validations",
+    "useFor": "ex post performance, lessons, implementation failure, rating patterns",
+    "caution": "Evaluation evidence is stronger than self-report, but still requires design, context, and counterfactual reading.",
+    "url": "https://ieg.worldbankgroup.org/",
+    "linkedNodes": [
+      "ieg-evaluation",
+      "project-cycle",
+      "program-evaluation",
+      "results-framework"
+    ]
+  },
+  {
+    "id": "pip-source",
+    "title": "Poverty and Inequality Platform",
+    "institution": "World Bank",
+    "type": "micro-macro-poverty-data",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Global poverty, inequality, and welfare distributions",
+    "useFor": "poverty trends, international poverty lines, welfare distributions",
+    "caution": "Survey year, welfare aggregate, poverty line, and comparability changes matter.",
+    "url": "https://pip.worldbank.org/",
+    "linkedNodes": [
+      "pip-poverty-platform",
+      "distributional-economics",
+      "social-protection"
+    ]
+  },
+  {
+    "id": "enterprise-surveys-source",
+    "title": "Enterprise Surveys",
+    "institution": "World Bank",
+    "type": "firm-survey",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Firm-level business environment and performance microdata",
+    "useFor": "private-sector constraints, regulation, finance access, productivity barriers",
+    "caution": "Survey design, sampling frame, informality coverage, and country-year comparability must be checked.",
+    "url": "https://www.enterprisesurveys.org/",
+    "linkedNodes": [
+      "enterprise-surveys",
+      "ifc-private-sector",
+      "market-structure",
+      "competition-policy"
+    ]
+  },
+  {
+    "id": "imf-data-source",
+    "title": "IMF Data Portal",
+    "institution": "IMF",
+    "type": "macro-financial-data",
+    "track": "economic-general",
+    "tier": "primary-official",
+    "coverage": "Macroeconomic and financial datasets across IMF domains",
+    "useFor": "macro framework, external sector, fiscal, monetary and financial context",
+    "caution": "IMF datasets differ by vintage, methodology, and country coverage. Do not mix series blindly.",
+    "url": "https://data.imf.org/",
+    "linkedNodes": [
+      "imf-data",
+      "open-economy-macro",
+      "financial-system",
+      "sovereign-debt-sustainability"
+    ]
+  },
+  {
+    "id": "imf-weo-source",
+    "title": "World Economic Outlook Database",
+    "institution": "IMF",
+    "type": "macro-projection-database",
+    "track": "economic-general",
+    "tier": "primary-official",
+    "coverage": "National accounts, inflation, unemployment, fiscal, external, and growth projections",
+    "useFor": "macro baseline, forecast comparison, external macro context",
+    "caution": "Projection is not realized data. Always separate vintage and forecast horizon.",
+    "url": "https://www.imf.org/en/Publications/WEO/weo-database",
+    "linkedNodes": [
+      "imf-data",
+      "national-accounts",
+      "inflation-labor-growth",
+      "open-economy-macro"
+    ]
+  },
+  {
+    "id": "oecd-data-source",
+    "title": "OECD Data",
+    "institution": "OECD",
+    "type": "indicator-database",
+    "track": "economic-general",
+    "tier": "primary-official",
+    "coverage": "OECD indicators across economy, society, environment, education, labor, innovation",
+    "useFor": "cross-country benchmarking and policy indicator comparison",
+    "caution": "OECD definitions may differ from World Bank or IMF definitions. Read metadata.",
+    "url": "https://data.oecd.org/",
+    "linkedNodes": [
+      "oecd-data",
+      "economic-data-sources",
+      "labor-market-policy",
+      "regulatory-impact-analysis"
+    ]
+  },
+  {
+    "id": "iati-source",
+    "title": "IATI Standard",
+    "institution": "International Aid Transparency Initiative",
+    "type": "aid-transparency-standard",
+    "track": "development-finance",
+    "tier": "standard",
+    "coverage": "Aid activity and transaction reporting standard",
+    "useFor": "ODA/project flow mapping and donor activity transparency",
+    "caution": "Published activity data quality depends on reporter practices and interpretation of transaction types.",
+    "url": "https://iatistandard.org/",
+    "linkedNodes": [
+      "oda-iati",
+      "development-finance-data-stack",
+      "transaction-type-confusion"
+    ]
+  },
+  {
+    "id": "world-bank-procurement-source",
+    "title": "World Bank Procurement",
+    "institution": "World Bank",
+    "type": "process-rule",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Procurement policies, notices, contract awards, and fiduciary rules",
+    "useFor": "implementation feasibility, procurement delay, fiduciary risk",
+    "caution": "Procurement compliance is not development impact, but poor procurement can destroy implementation credibility.",
+    "url": "https://www.worldbank.org/en/projects-operations/products-and-services/procurement-projects-programs",
+    "linkedNodes": [
+      "procurement-fiduciary",
+      "project-cycle",
+      "fiduciary-safeguards-esf"
+    ]
+  },
+  {
+    "id": "world-bank-esf-source",
+    "title": "Environmental and Social Framework",
+    "institution": "World Bank",
+    "type": "safeguard-framework",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Environmental and social risk management standards",
+    "useFor": "safeguard risk, social/environmental risk screening, implementation constraints",
+    "caution": "Treat safeguards as substantive risk management, not paperwork.",
+    "url": "https://www.worldbank.org/en/projects-operations/environmental-and-social-framework",
+    "linkedNodes": [
+      "fiduciary-safeguards-esf",
+      "climate-finance",
+      "project-cycle"
+    ]
+  },
+  {
+    "id": "miga-source",
+    "title": "MIGA",
+    "institution": "World Bank Group",
+    "type": "institution",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Political risk insurance and credit enhancement for private investment",
+    "useFor": "guarantee structure, risk allocation, private capital mobilization",
+    "caution": "Guarantees shift and price risk; they do not make risk disappear.",
+    "url": "https://www.miga.org/",
+    "linkedNodes": [
+      "miga-guarantees",
+      "private-capital-mobilization",
+      "contingent-liability-neglect"
+    ]
+  },
+  {
+    "id": "ifc-source",
+    "title": "International Finance Corporation",
+    "institution": "World Bank Group",
+    "type": "institution",
+    "track": "development-finance",
+    "tier": "primary-official",
+    "coverage": "Private sector investment, advisory, and mobilization",
+    "useFor": "private-sector development finance, additionality, mobilization, investment structure",
+    "caution": "Private profitability and development additionality are different claims.",
+    "url": "https://www.ifc.org/",
+    "linkedNodes": [
+      "ifc-private-sector",
+      "private-capital-mobilization",
+      "additionality-overclaim"
+    ]
+  },
+  {
+    "id": "kdevelopedia-source",
+    "title": "K-Developedia",
+    "institution": "KDI School",
+    "type": "knowledge-repository",
+    "track": "economic-policy",
+    "tier": "secondary-knowledge",
+    "coverage": "Korean development experience and policy documents",
+    "useFor": "Korea policy cases, historical policy design, institutional lessons",
+    "caution": "Do not copy Korea cases without context, political economy, and implementation constraints.",
+    "url": "https://www.kdevelopedia.org/",
+    "linkedNodes": [
+      "kdi-kdevelopedia",
+      "industrial-policy",
+      "economic-policy",
+      "korea-model-copying"
+    ]
+  }
+]

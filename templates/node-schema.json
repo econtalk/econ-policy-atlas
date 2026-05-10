@@ -1,0 +1,19 @@
+{
+  "id": "stable-node-id",
+  "title": "Display Title",
+  "type": "concept | framework | method | estimator | technique | policy-instrument | institution | data-source | data-layer | metric-system | assumption | failure-mode | simulator",
+  "track": "economic-general | economic-policy | development-finance | causal-inference | ml-economics",
+  "status": "seed | draft | stable",
+  "summary": "One-sentence description.",
+  "thesis": "The sharp claim of the node.",
+  "question": "The question this node answers.",
+  "formula": "Optional formula or rule.",
+  "sections": [
+    { "heading": "Module title", "body": "Short module body." }
+  ],
+  "children": [],
+  "prerequisites": [],
+  "assumptions": [],
+  "failureModes": [],
+  "papers": []
+}
