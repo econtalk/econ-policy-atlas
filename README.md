@@ -93,6 +93,25 @@ node scripts/validate-data.mjs
 
 See [docs/IMPORT_CANDIDATES.md](docs/IMPORT_CANDIDATES.md) for the safety boundary and field mapping.
 
+## Sync Notion roadmap
+
+Notion is only an editorial dashboard. It is not the content source.
+
+Preview Git metadata rows:
+
+```bash
+node scripts/sync-notion-roadmap.mjs
+```
+
+Write to the configured Notion data source:
+
+```bash
+NOTION_TOKEN="secret_..." NOTION_ATLAS_ROADMAP_DATA_SOURCE_ID="..." \
+  node scripts/sync-notion-roadmap.mjs --write
+```
+
+See [docs/NOTION_ROADMAP_SYNC.md](docs/NOTION_ROADMAP_SYNC.md) for setup and boundaries.
+
 ## Design rule
 
 Every link must represent a typed relationship between stable node IDs. Do not accumulate random hyperlinks.
